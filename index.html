@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pensum NGV" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2334d399' font-family='Arial,sans-serif' font-weight='800' font-size='21'%3ENGV%3C/text%3E%3C/svg%3E" />
@@ -88,7 +88,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      overflow-x: clip;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
       -webkit-text-size-adjust: 100%;
     }
     body {
@@ -99,7 +101,9 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.45;
       min-height: 100vh;
-      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -129,8 +133,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
     .brand-badge {
       width: 36px;
@@ -156,6 +167,9 @@
     .brand-sub {
       font-size: 11.5px;
       color: var(--hero-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .topbar-actions {
       display: flex;
@@ -201,6 +215,7 @@
 
     /* Main Wrap */
     .wrap {
+      width: 100%;
       max-width: 1180px;
       margin: 0 auto;
       padding: 22px 20px 88px;
@@ -208,37 +223,49 @@
 
     /* Executive Dark Hero Dashboard */
     .hero {
+      width: 100%;
+      max-width: 100%;
       background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
       color: var(--hero-ink);
       border-radius: 22px;
-      padding: 26px 28px 22px;
+      padding: 24px 26px 22px;
       box-shadow: var(--shadow-hero);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       border: 1px solid var(--hero-border);
+      overflow: hidden;
     }
     .hero-top {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .hero-main {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .hero-pct {
-      font-size: clamp(42px, 6.5vw, 58px);
+      font-size: clamp(36px, 6vw, 56px);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1;
       color: #ffffff;
     }
+    .hero-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
     .hero-desc {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--hero-muted);
       font-weight: 500;
     }
@@ -249,6 +276,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .goal-pill {
       display: inline-flex;
@@ -1015,80 +1043,85 @@
 
     @media (max-width: 640px) {
       .topbar-inner {
-        padding: 10px 14px;
+        padding: 9px 12px;
         gap: 8px;
+        max-width: 100%;
       }
-      .brand { gap: 9px; }
-      .brand-badge { width: 32px; height: 32px; font-size: 11.5px; border-radius: 9px; }
-      .brand-title { font-size: 14px; }
-      .brand-sub { font-size: 11px; }
-      .tbtn { height: 34px; padding: 0 11px; font-size: 12px; }
-      .tbtn-icon { width: 34px; padding: 0; }
+      .brand { gap: 8px; }
+      .brand-badge { width: 30px; height: 30px; font-size: 11px; border-radius: 8px; }
+      .brand-title { font-size: 13.5px; }
+      .brand-sub { font-size: 10.5px; }
+      .topbar-actions { gap: 6px; }
+      .tbtn { height: 32px; padding: 0 10px; font-size: 12px; }
+      .tbtn-icon { width: 32px; padding: 0; }
+      .tbtn-sync { width: 32px; padding: 0; justify-content: center; }
       .hide-sm { display: none; }
 
       .wrap {
-        padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px));
+        padding: 12px 12px calc(88px + env(safe-area-inset-bottom, 0px));
+        width: 100%;
+        max-width: 100%;
       }
 
-      /* Hero mobile ergonomics */
+      /* Hero mobile ergonomics — zero overflow guaranteed down to 320px */
       .hero {
-        padding: 18px 16px 16px;
-        border-radius: 18px;
-        margin-bottom: 16px;
-      }
-      .hero-top {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        padding: 16px 14px 15px;
+        border-radius: 16px;
         margin-bottom: 14px;
       }
-      .hero-main {
+      .hero-top {
+        flex-direction: row;
+        align-items: center;
         justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin-bottom: 8px;
       }
-      .hero-pct { font-size: 40px; }
-      .hero-desc { font-size: 13.5px; }
-      .hero-right {
-        justify-content: space-between;
-        width: 100%;
+      .hero-pct { font-size: 36px; }
+      .hero-seg button { padding: 5px 9px; font-size: 11.5px; }
+      .hero-subrow {
+        gap: 8px;
+        margin-bottom: 12px;
       }
-      .goal-pill { font-size: 11.5px; padding: 5px 10px; }
-      .hero-seg button { padding: 5px 10px; font-size: 11.5px; }
+      .hero-desc { font-size: 13px; }
+      .goal-pill { font-size: 11px; padding: 4px 9px; }
 
-      .rail { height: 9px; margin-bottom: 16px; }
+      .rail { height: 8px; margin-bottom: 14px; }
       .hero-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 10px;
-        padding-top: 14px;
+        padding-top: 12px;
       }
-      .hstat-lbl { font-size: 11.5px; }
-      .hstat-val { font-size: 20px; }
-      .hstat-sub { font-size: 11.5px; gap: 6px; }
-      .stepper button { width: 26px; height: 26px; font-size: 14px; }
-      .stepper span { font-size: 11.5px; padding: 0 5px; }
+      .hstat { min-width: 0; }
+      .hstat-lbl { font-size: 11px; }
+      .hstat-val { font-size: clamp(16px, 4.8vw, 20px); overflow-wrap: anywhere; }
+      .hstat-sub { font-size: 11px; gap: 6px; }
+      .stepper button { width: 25px; height: 25px; font-size: 14px; }
+      .stepper span { font-size: 11px; padding: 0 5px; }
 
       /* Hide top desktop view tabs; use native bottom dock on mobile */
-      .nav-bar { margin-bottom: 12px; }
+      .nav-bar { margin-bottom: 12px; width: 100%; }
       .view-tabs { display: none; }
-      .search-wrap { width: 100%; }
+      .search-wrap { width: 100%; max-width: 100%; }
       .search-wrap input {
-        height: 44px;
-        font-size: 16px; /* Prevents iOS Safari auto-zoom */
-        border-radius: 13px;
+        height: 42px;
+        font-size: 16px;
+        border-radius: 12px;
       }
 
       /* Smooth touch cuatrimestre strip */
       .term-strip {
-        padding: 2px 0 12px;
+        width: 100%;
+        max-width: 100%;
+        padding: 2px 0 10px;
         gap: 6px;
         -webkit-overflow-scrolling: touch;
         scroll-snap-type: x proximity;
       }
       .tchip {
-        min-height: 38px;
-        padding: 8px 13px;
-        font-size: 13px;
+        min-height: 36px;
+        padding: 7px 12px;
+        font-size: 12.5px;
         scroll-snap-align: start;
       }
 
@@ -1098,7 +1131,7 @@
         align-items: stretch;
         gap: 10px;
       }
-      .term-header h2 { font-size: 18px; }
+      .term-header h2 { font-size: 17.5px; }
       .term-header .btn {
         width: 100%;
         height: 40px;
@@ -1106,17 +1139,20 @@
       }
 
       /* Cards & Full-width thumb-friendly 3-state switch */
-      .cards-grid { gap: 10px; }
+      .cards-grid { gap: 10px; width: 100%; }
       .ccard {
-        padding: 14px 14px;
-        border-radius: 15px;
-        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 13px 13px;
+        border-radius: 14px;
+        gap: 9px;
       }
-      .ccard-title { font-size: 15px; }
+      .ccard-title { font-size: 14.5px; overflow-wrap: break-word; }
       .ccard-foot {
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
+        gap: 9px;
       }
       .req-hint {
         white-space: normal;
@@ -1128,24 +1164,24 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         width: 100%;
         padding: 3px;
-        border-radius: 11px;
+        border-radius: 10px;
       }
       .state-seg button {
         min-height: 36px;
-        padding: 6px 4px;
-        font-size: 12.5px;
+        padding: 6px 2px;
+        font-size: 12px;
         text-align: center;
       }
 
       /* Listados (Aprobadas / Faltan) mobile polish */
-      .list-shell { border-radius: 16px; }
+      .list-shell { width: 100%; max-width: 100%; border-radius: 15px; }
       .list-top {
-        padding: 14px 14px;
+        padding: 13px 13px;
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
       }
-      .list-top h2 { font-size: 16px; }
+      .list-top h2 { font-size: 15.5px; }
       .sub-filters {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1156,20 +1192,21 @@
       .sub-filters::-webkit-scrollbar { display: none; }
       .sfilter {
         flex-shrink: 0;
-        min-height: 34px;
-        padding: 6px 12px;
+        min-height: 33px;
+        padding: 5px 11px;
+        font-size: 12px;
       }
-      .list-name { font-size: 14.5px; }
+      .list-name { font-size: 14px; }
       .list-row-state-wrap { width: 100%; }
 
       /* Projection panel mobile */
-      .panel { padding: 16px; border-radius: 16px; }
+      .panel { padding: 15px; border-radius: 15px; width: 100%; }
       .prow {
         flex-wrap: wrap;
         gap: 8px;
         font-size: 13px;
       }
-      .prow select { font-size: 15px; height: 38px; }
+      .prow select { font-size: 15px; height: 38px; max-width: 100%; }
 
       /* Native iOS/Android Bottom Sheet Modals */
       .backdrop {
@@ -1178,16 +1215,16 @@
       }
       .sheet {
         max-width: 100%;
-        border-radius: 22px 22px 0 0;
-        padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        border-radius: 20px 20px 0 0;
+        padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
         max-height: 86vh;
       }
       .input, .textarea { font-size: 16px; }
 
       /* Toast above mobile bottom dock */
       .toast {
-        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-        max-width: calc(100vw - 28px);
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px);
         white-space: normal;
         text-align: center;
       }
@@ -1195,15 +1232,16 @@
       /* Fixed Native Mobile Bottom Tab Bar */
       .mobile-dock {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
+        width: 100%;
         z-index: 45;
         background: var(--surface);
         border-top: 1px solid var(--border);
-        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
         box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
       }
       [data-theme="dark"] .mobile-dock {
@@ -1219,13 +1257,13 @@
         align-items: center;
         justify-content: center;
         gap: 3px;
-        padding: 5px 2px;
+        padding: 4px 2px;
         border-radius: 10px;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 600;
         cursor: pointer;
         position: relative;
-        min-height: 50px;
+        min-height: 48px;
       }
       .dock-btn.active {
         color: var(--emerald-dark);
@@ -1236,15 +1274,15 @@
       }
       .dock-badge {
         position: absolute;
-        top: 3px;
-        right: calc(50% - 22px);
-        min-width: 18px;
-        height: 16px;
-        padding: 0 5px;
+        top: 2px;
+        right: calc(50% - 21px);
+        min-width: 17px;
+        height: 15px;
+        padding: 0 4px;
         border-radius: 999px;
         background: var(--slate-pill);
         color: var(--slate-pill-ink);
-        font-size: 9.5px;
+        font-size: 9px;
         font-weight: 800;
         display: grid;
         place-items: center;
@@ -1255,10 +1293,9 @@
       }
     }
 
-    @media (max-width: 360px) {
-      .hero-pct { font-size: 34px; }
-      .hstat-val { font-size: 18px; }
-      .state-seg button { font-size: 11.5px; }
+    @media (max-width: 350px) {
+      .hero-pct { font-size: 32px; }
+      .state-seg button { font-size: 11px; }
       .tbtn-share-txt { display: none; }
     }
   </style>
@@ -1268,17 +1305,17 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-badge">NGV</div>
-        <div>
-          <div class="brand-title">Ingeniería Electrónica</div>
-          <div class="brand-sub">Pensum v.12023 · 12 Cuatrimestres</div>
+        <div class="brand-text">
+          <div class="brand-title">Ing. Electrónica</div>
+          <div class="brand-sub">Pensum v.12023 · 12 Cuatr.</div>
         </div>
       </div>
       <div class="topbar-actions">
         <button class="tbtn tbtn-emerald" onclick="copyShareLink()" title="Copia un enlace con todas las materias marcadas">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span class="tbtn-share-txt">Compartir</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="tbtn-share-txt">Enviar</span>
         </button>
-        <button class="tbtn" onclick="openCloudModal()" title="Conectar Google Drive o respaldar">
+        <button class="tbtn tbtn-sync" onclick="openCloudModal()" title="Conectar Google Drive o respaldar">
           <span id="syncDot" class="sync-dot"></span>
           <span id="syncLabel" class="hide-sm">Google</span>
         </button>
@@ -1295,15 +1332,18 @@
       <div class="hero-top">
         <div class="hero-main">
           <div id="heroPct" class="hero-pct num">0.0%</div>
-          <div id="heroDesc" class="hero-desc"><strong>0</strong> de 104 materias aprobadas</div>
         </div>
         <div class="hero-right">
-          <span id="goalPill" class="goal-pill num">Meta inicial: 0 / 33 aprobadas</span>
           <div class="hero-seg">
             <button id="modeCoursesBtn" class="active" onclick="setRingMode('courses')">Materias</button>
             <button id="modeCreditsBtn" onclick="setRingMode('credits')">Créditos</button>
           </div>
         </div>
+      </div>
+
+      <div class="hero-subrow">
+        <div id="heroDesc" class="hero-desc"><strong>0</strong> de 104 materias aprobadas</div>
+        <span id="goalPill" class="goal-pill num">0 / 33 aprobadas</span>
       </div>
 
       <div class="rail">
@@ -1840,7 +1880,7 @@
         gp.textContent = appr === 33 ? "✓ 33 / 33 marcadas" : `✓ ${appr} aprobadas`;
       } else {
         gp.classList.remove("reached");
-        gp.textContent = `Registro inicial: ${appr} / 33 aprobadas`;
+        gp.textContent = `${appr} / 33 aprobadas`;
       }
 
       document.getElementById("sApproved").textContent = appr;
