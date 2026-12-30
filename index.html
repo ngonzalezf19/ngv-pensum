@@ -1474,10 +1474,14 @@
       </div>
 
       <div id="cloudUrlBox" style="padding-top:14px;border-top:1px solid var(--border);">
-        <label class="field-lbl" for="cloudUrlInput">URL de Google Apps Script (/exec) para sincronización automática</label>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="loadFromCloud(true); closeModal('cloudModal');">Actualizar desde Google</button>
+          <button class="btn btn-sm" style="flex:1;" onclick="syncToCloud(true); closeModal('cloudModal');">Guardar ahora</button>
+        </div>
+        <label class="field-lbl" for="cloudUrlInput">URL de Google Apps Script (/exec) conectada</label>
         <input id="cloudUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-emerald btn-sm" onclick="saveCloudUrl()">Conectar Google</button>
+          <button class="btn btn-sm" onclick="saveCloudUrl()">Cambiar enlace</button>
           <button class="btn btn-sm" onclick="disconnectCloudUrl()">Desconectar</button>
         </div>
       </div>
@@ -1515,7 +1519,7 @@
 
   <script>
     const PENSUM = {"meta":{"estudiante":"NGV","carrera":"Ingeniería Electrónica","carrera_pdf":"ING. ELECTRONICA","titulo":"Ingeniero en Electrónica","version":"12023","facultad":"Arquitectura e Ingeniería","regimen":"Cuatrimestral (3 cuatrimestres por año)","cuatrimestres_totales":12,"materias_obligatorias":104,"creditos_obligatorios":254,"materias_aprobadas_objetivo_inicial":33},"terms":[{"id":1,"name":"Primer Cuatrimestre","short":"C1","totals":{"cr":27,"ht":24,"hp":6}},{"id":2,"name":"Segundo Cuatrimestre","short":"C2","totals":{"cr":23,"ht":22,"hp":10}},{"id":3,"name":"Tercer Cuatrimestre","short":"C3","totals":{"cr":23,"ht":24,"hp":6}},{"id":4,"name":"Cuarto Cuatrimestre","short":"C4","totals":{"cr":26,"ht":26,"hp":8}},{"id":5,"name":"Quinto Cuatrimestre","short":"C5","totals":{"cr":23,"ht":24,"hp":6}},{"id":6,"name":"Sexto Cuatrimestre","short":"C6","totals":{"cr":23,"ht":23,"hp":8}},{"id":7,"name":"Séptimo Cuatrimestre","short":"C7","totals":{"cr":23,"ht":17,"hp":11}},{"id":8,"name":"Octavo Cuatrimestre","short":"C8","totals":{"cr":25,"ht":20,"hp":10}},{"id":9,"name":"Noveno Cuatrimestre","short":"C9","totals":{"cr":20,"ht":16,"hp":8}},{"id":10,"name":"Décimo Cuatrimestre","short":"C10","totals":{"cr":19,"ht":14,"hp":10}},{"id":11,"name":"Décimo Primer Cuatrimestre","short":"C11","totals":{"cr":16,"ht":13,"hp":6}},{"id":12,"name":"Décimo Segundo Cuatrimestre","short":"C12","totals":{"cr":6,"ht":6,"hp":0}}],"courses":[{"term":1,"num":1,"code":"ESP-181","name":"LENGUA ESPAÑOLA I","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Lengua Española I"},{"term":1,"num":2,"code":"IET-101","name":"INTRODUCCIÓN A LA INGENIERIA ELECTRONICA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Introducción a la Ingeniería Electrónica"},{"term":1,"num":3,"code":"IET-102","name":"PROCESAMIENTO DE DATOS","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Procesamiento de Datos"},{"term":1,"num":4,"code":"IET-192","name":"FUNDAMENTOS DE FISICA ELECTRICA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Fundamentos de Física Eléctrica"},{"term":1,"num":5,"code":"IMC-102","name":"DIBUJO ASISTIDO POR COMPUTADORAS","cr":4,"ht":3,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Dibujo Asistido por Computadoras"},{"term":1,"num":6,"code":"MAT-160","name":"PRE-CALCULO","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Pre-Cálculo"},{"term":1,"num":7,"code":"MED-750","name":"QUIMICA INORGANICA I","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":["MED-755"],"reqText":"Co-Req. MED755","elective":false,"displayName":"Química Inorgánica I"},{"term":1,"num":8,"code":"MED-755","name":"LAB. QUIM. INORGAN. I","cr":1,"ht":0,"hp":2,"prereqs":[],"coreqs":["MED-750"],"reqText":"Co-Req. MED750","elective":false,"displayName":"Lab. Quím. Inorgán. I"},{"term":1,"num":9,"code":"ORI-112","name":"ORIENTACION UNIVERSITARIA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Orientación Universitaria"},{"term":1,"num":10,"code":"SOC-182","name":"REFLEXION FILOSOFICA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Reflexión Filosófica"},{"term":2,"num":1,"code":"ESP-189","name":"LENGUA ESPAÑOLA II","cr":4,"ht":4,"hp":0,"prereqs":["ESP-181"],"coreqs":[],"reqText":"ESP181","elective":false,"displayName":"Lengua Española II"},{"term":2,"num":2,"code":"IEL-100","name":"ELECTRICIDAD BASICA","cr":3,"ht":3,"hp":0,"prereqs":["MAT-160"],"coreqs":["IEL-105"],"reqText":"MAT160, Co-Req. IEL105","elective":false,"displayName":"Electricidad Básica"},{"term":2,"num":3,"code":"IEL-105","name":"TALLER ELECT. BASICA","cr":1,"ht":0,"hp":2,"prereqs":["MAT-160"],"coreqs":["IEL-100"],"reqText":"MAT160, Co-Req. IEL100","elective":false,"displayName":"Taller Eléct. Básica"},{"term":2,"num":4,"code":"INF-113","name":"TECNOLOGIA DE LA INFORMACION Y COMUNICACIONES","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Tecnología de la Información y Comunicaciones"},{"term":2,"num":5,"code":"INF-117","name":"ALGORITMOS COMPUTACIONALES","cr":4,"ht":2,"hp":4,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Algoritmos Computacionales"},{"term":2,"num":6,"code":"ING-105","name":"INGLES I","cr":0,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Inglés I"},{"term":2,"num":7,"code":"MAT-170","name":"CALCULO I","cr":4,"ht":4,"hp":0,"prereqs":["MAT-160"],"coreqs":[],"reqText":"MAT160","elective":false,"displayName":"Cálculo I"},{"term":2,"num":8,"code":"MAT-190","name":"FISICA I","cr":4,"ht":4,"hp":0,"prereqs":["MAT-160"],"coreqs":["MAT-191"],"reqText":"MAT160, Co-Req. MAT191","elective":false,"displayName":"Física I"},{"term":2,"num":9,"code":"MAT-191","name":"LAB. FISICA I","cr":1,"ht":0,"hp":2,"prereqs":["MAT-160"],"coreqs":["MAT-190"],"reqText":"MAT160, Co-Req. MAT190","elective":false,"displayName":"Lab. Física I"},{"term":3,"num":1,"code":"ESP-302","name":"REDACCION PROFESIONAL","cr":3,"ht":3,"hp":0,"prereqs":["ESP-189"],"coreqs":[],"reqText":"ESP189","elective":false,"displayName":"Redacción Profesional"},{"term":3,"num":2,"code":"IEL-200","name":"CIRCUITOS ELECT. I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-100","IEL-105"],"coreqs":["IEL-205"],"reqText":"IEL100,IEL105, Co-Req. IEL205","elective":false,"displayName":"Circuitos Eléct. I"},{"term":3,"num":3,"code":"IEL-205","name":"TALLER DE CIRCUITOS ELECTRICOS I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-100","IEL-105"],"coreqs":["IEL-200"],"reqText":"IEL100,IEL105, Co-Req. IEL200","elective":false,"displayName":"Taller de Circuitos Eléctricos I"},{"term":3,"num":4,"code":"ING-115","name":"INGLES II","cr":0,"ht":4,"hp":0,"prereqs":["ING-105"],"coreqs":[],"reqText":"ING105","elective":false,"displayName":"Inglés II"},{"term":3,"num":5,"code":"MAT-306","name":"PENSAMIENTO LOGICO","cr":3,"ht":3,"hp":0,"prereqs":["MAT-160","SOC-182"],"coreqs":[],"reqText":"MAT160,SOC182","elective":false,"displayName":"Pensamiento Lógico"},{"term":3,"num":6,"code":"MAT-340","name":"CALCULO II","cr":4,"ht":4,"hp":0,"prereqs":["MAT-170"],"coreqs":[],"reqText":"MAT170","elective":false,"displayName":"Cálculo II"},{"term":3,"num":7,"code":"MAT-500","name":"FISICA II","cr":4,"ht":4,"hp":0,"prereqs":["MAT-190","MAT-191"],"coreqs":["MAT-501"],"reqText":"MAT190,MAT191, Co-Req. MAT501","elective":false,"displayName":"Física II"},{"term":3,"num":8,"code":"MAT-501","name":"LAB. FISICA II","cr":1,"ht":0,"hp":2,"prereqs":["MAT-190","MAT-191"],"coreqs":["MAT-500"],"reqText":"MAT190,MAT191, Co-Req. MAT500","elective":false,"displayName":"Lab. Física II"},{"term":3,"num":9,"code":"SOC-114","name":"METODOLOGÍA DE LA INVESTIGACIÓN I","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Metodología de la Investigación I"},{"term":4,"num":1,"code":"IEL-300","name":"CIRCUITOS ELECT. II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-200","IEL-205","MAT-340"],"coreqs":["IEL-305"],"reqText":"IEL200,IEL205,MAT340, Co-Req. IEL305","elective":false,"displayName":"Circuitos Eléct. II"},{"term":4,"num":2,"code":"IEL-305","name":"TALLER CIR. ELECT. II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","MAT-340"],"coreqs":["IEL-300"],"reqText":"IEL200,IEL205,MAT340, Co-Req. IEL300","elective":false,"displayName":"Taller Circuitos Eléct. II"},{"term":4,"num":3,"code":"IET-310","name":"ELECTRONICA I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-200","IEL-205","MED-750","MED-755"],"coreqs":["IET-315"],"reqText":"IEL200,IEL205,MED750,MED755, Co-Req. IET315","elective":false,"displayName":"Electrónica I"},{"term":4,"num":4,"code":"IET-315","name":"TALLER ELECTRONICA I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","MED-750","MED-755"],"coreqs":["IET-310"],"reqText":"IEL200,IEL205,MED750,MED755, Co-Req. IET310","elective":false,"displayName":"Taller Electrónica I"},{"term":4,"num":5,"code":"IET-320","name":"CIRCUITOS LOGICOS","cr":3,"ht":3,"hp":0,"prereqs":["IEL-100","IEL-105"],"coreqs":["IET-325"],"reqText":"IEL100,IEL105, Co-Req. IET325","elective":false,"displayName":"Circuitos Lógicos"},{"term":4,"num":6,"code":"IET-325","name":"TALLER CIRCUITOS LOG.","cr":1,"ht":0,"hp":2,"prereqs":["IEL-100","IEL-105"],"coreqs":["IET-320"],"reqText":"IEL100,IEL105, Co-Req. IET320","elective":false,"displayName":"Taller Circuitos Lóg."},{"term":4,"num":7,"code":"ING-125","name":"INGLES III","cr":0,"ht":4,"hp":0,"prereqs":["ING-115"],"coreqs":[],"reqText":"ING115","elective":false,"displayName":"Inglés III"},{"term":4,"num":8,"code":"MAT-134","name":"FUNDAMENTOS DE ESTADISTICA","cr":2,"ht":1,"hp":2,"prereqs":["MAT-160"],"coreqs":[],"reqText":"MAT160","elective":false,"displayName":"Fundamentos de Estadística"},{"term":4,"num":9,"code":"MAT-350","name":"CALCULO III","cr":4,"ht":4,"hp":0,"prereqs":["MAT-340"],"coreqs":[],"reqText":"MAT340","elective":false,"displayName":"Cálculo III"},{"term":4,"num":10,"code":"SOC-118","name":"METODOLOGIA INVE. II","cr":3,"ht":3,"hp":0,"prereqs":["SOC-114"],"coreqs":[],"reqText":"SOC114","elective":false,"displayName":"Metodología Investigación II"},{"term":4,"num":11,"code":"SOC-172","name":"DEBATES DE HISTORIA DOMINICANA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Debates de Historia Dominicana"},{"term":5,"num":1,"code":"IEL-310","name":"MAQUINAS ELECT. I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-300","IEL-305"],"coreqs":["IEL-315"],"reqText":"IEL300,IEL305, Co-Req. IEL315","elective":false,"displayName":"Máquinas Eléct. I"},{"term":5,"num":2,"code":"IEL-315","name":"TALLER MAQ. ELECT. I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-300","IEL-305"],"coreqs":["IEL-310"],"reqText":"IEL300,IEL305, Co-Req. IEL310","elective":false,"displayName":"Taller Máq. Eléct. I"},{"term":5,"num":3,"code":"IET-400","name":"CIRCUITOS DIGITALES I","cr":3,"ht":3,"hp":0,"prereqs":["IEL-200","IEL-205","IET-320","IET-325"],"coreqs":["IET-405"],"reqText":"IEL200,IEL205,IET320,IET325, Co-Req. IET405","elective":false,"displayName":"Circuitos Digitales I"},{"term":5,"num":4,"code":"IET-405","name":"TALLER CIRC. DIG. I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","IET-320","IET-325"],"coreqs":["IET-400"],"reqText":"IEL200,IEL205,IET320,IET325, Co-Req. IET400","elective":false,"displayName":"Taller Circuitos Digitales I"},{"term":5,"num":5,"code":"IET-410","name":"ELECTRONICA II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-300","IEL-305","IET-310","IET-315"],"coreqs":["IET-415"],"reqText":"IEL300,IEL305,IET310,IET315, Co-Req. IET415","elective":false,"displayName":"Electrónica II"},{"term":5,"num":6,"code":"IET-415","name":"TALLER ELECTRONICA II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-300","IEL-305","IET-310","IET-315"],"coreqs":["IET-410"],"reqText":"IEL300,IEL305,IET310,IET315, Co-Req. IET410","elective":false,"displayName":"Taller Electrónica II"},{"term":5,"num":7,"code":"IID-420","name":"SEGURIDAD E HIGIENE INDUSTRIAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Seguridad e Higiene Industrial"},{"term":5,"num":8,"code":"ING-135","name":"INGLES IV","cr":0,"ht":4,"hp":0,"prereqs":["ING-125"],"coreqs":[],"reqText":"ING125","elective":false,"displayName":"Inglés IV"},{"term":5,"num":9,"code":"MAT-360","name":"CALCULO IV","cr":4,"ht":4,"hp":0,"prereqs":["MAT-350"],"coreqs":[],"reqText":"MAT350","elective":false,"displayName":"Cálculo IV"},{"term":5,"num":10,"code":"SOC-502","name":"CIUDADANIA Y GLOBALIZACION","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ciudadanía y Globalización"},{"term":6,"num":1,"code":"IEL-410","name":"MAQUINAS ELECT. II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-310","IEL-315"],"coreqs":["IEL-415"],"reqText":"IEL310,IEL315, Co-Req. IEL415","elective":false,"displayName":"Máquinas Eléct. II"},{"term":6,"num":2,"code":"IEL-415","name":"T. MAQUINA ELECT. II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-310","IEL-315"],"coreqs":["IEL-410"],"reqText":"IEL310,IEL315, Co-Req. IEL410","elective":false,"displayName":"Taller Máquina Eléct. II"},{"term":6,"num":3,"code":"IET-426","name":"TEORIA DE COMUNICACIONES I","cr":4,"ht":4,"hp":0,"prereqs":["IET-410","IET-415"],"coreqs":["IET-427"],"reqText":"IET410,IET415, Co-Req. IET427","elective":false,"displayName":"Teoría de Comunicaciones I"},{"term":6,"num":4,"code":"IET-427","name":"LAB. DE TEORIA DE COMUNICACIONES I","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415"],"coreqs":["IET-426"],"reqText":"IET410,IET415, Co-Req. IET426","elective":false,"displayName":"Lab. de Teoría de Comunicaciones I"},{"term":6,"num":5,"code":"IET-600","name":"CIRCUITOS DIGITALES II","cr":3,"ht":3,"hp":0,"prereqs":["IET-400","IET-405"],"coreqs":["IET-605"],"reqText":"IET400,IET405, Co-Req. IET605","elective":false,"displayName":"Circuitos Digitales II"},{"term":6,"num":6,"code":"IET-605","name":"TALLER CIRC. DIG. II","cr":1,"ht":0,"hp":2,"prereqs":["IET-400","IET-405"],"coreqs":["IET-600"],"reqText":"IET400,IET405, Co-Req. IET600","elective":false,"displayName":"Taller Circuitos Digitales II"},{"term":6,"num":7,"code":"IET-670","name":"CIRCUITOS LINEALES","cr":3,"ht":3,"hp":0,"prereqs":["IET-410","IET-415","MAT-350"],"coreqs":["IET-675"],"reqText":"IET410,IET415,MAT350, Co-Req. IET675","elective":false,"displayName":"Circuitos Lineales"},{"term":6,"num":8,"code":"IET-675","name":"TALLER DE CIRCUITOS LINEALES","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","MAT-350"],"coreqs":["IET-670"],"reqText":"IET410,IET415,MAT350, Co-Req. IET670","elective":false,"displayName":"Taller de Circuitos Lineales"},{"term":6,"num":9,"code":"ING-168","name":"INGLES PROFESIONAL","cr":0,"ht":4,"hp":0,"prereqs":["ING-135"],"coreqs":[],"reqText":"ING135","elective":false,"displayName":"Inglés Profesional"},{"term":6,"num":10,"code":"SOC-155","name":"MEDIO AMBIENTE Y SOSTENIBILIDAD","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Medio Ambiente y Sostenibilidad"},{"term":6,"num":11,"code":"SOC-160","name":"ETICA PROFESIONAL","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ética Profesional"},{"term":7,"num":1,"code":"IEL-520","name":"CONTROLES ELECTR. I-A","cr":2,"ht":2,"hp":0,"prereqs":["IEL-410","IEL-415","IET-320","IET-325"],"coreqs":["IEL-525"],"reqText":"IEL410,IEL415,IET320,IET325, Co-Req. IEL525","elective":false,"displayName":"Controles Eléctr. I-A"},{"term":7,"num":2,"code":"IEL-525","name":"TALLER CONTR. ELECTR. I-A","cr":2,"ht":0,"hp":3,"prereqs":["IEL-410","IEL-415","IET-320","IET-325"],"coreqs":["IEL-520"],"reqText":"IEL410,IEL415,IET320,IET325, Co-Req. IEL520","elective":false,"displayName":"Taller Controles Eléctr. I-A"},{"term":7,"num":3,"code":"IEL-810","name":"ANAL. CIRCUITOS ELECTR.","cr":3,"ht":3,"hp":0,"prereqs":["IEL-300","IEL-305","MAT-360"],"coreqs":[],"reqText":"IEL300,IEL305,MAT360","elective":false,"displayName":"Análisis Circuitos Eléctr."},{"term":7,"num":4,"code":"IET-546","name":"TEORIA DE COMUNICACIONES II","cr":4,"ht":4,"hp":0,"prereqs":["IET-410","IET-415","IET-426","IET-427"],"coreqs":["IET-547"],"reqText":"IET410,IET415,IET426,IET427, Co-Req. IET547","elective":false,"displayName":"Teoría de Comunicaciones II"},{"term":7,"num":5,"code":"IET-547","name":"LAB. DE TEORIA DE COMUNICACIONES II","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","IET-426","IET-427"],"coreqs":["IET-546"],"reqText":"IET410,IET415,IET426,IET427, Co-Req. IET546","elective":false,"displayName":"Lab. de Teoría de Comunicaciones II"},{"term":7,"num":6,"code":"IET-612","name":"PROYECTO INTEGRADOR","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":6,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 6, incluido.","elective":false,"displayName":"Proyecto Integrador"},{"term":7,"num":7,"code":"IET-702","name":"PROSPECTIVA DE TECNOLOGIA ELECTRONICA","cr":2,"ht":2,"hp":0,"prereqs":["IET-600","IET-605","INF-117"],"coreqs":[],"reqText":"IET600,IET605,INF117","elective":false,"displayName":"Prospectiva de Tecnología Electrónica"},{"term":7,"num":8,"code":"IET-720","name":"PROGRAMACION I","cr":3,"ht":3,"hp":0,"prereqs":["IET-600","IET-605","INF-117","MAT-350"],"coreqs":["IET-725"],"reqText":"IET600,IET605,INF117,MAT350, Co-Req. IET725","elective":false,"displayName":"Programación I"},{"term":7,"num":9,"code":"IET-725","name":"TALLER PROGRAMACION I","cr":1,"ht":0,"hp":2,"prereqs":["IET-600","IET-605","INF-117","MAT-350"],"coreqs":["IET-720"],"reqText":"IET600,IET605,INF117,MAT350, Co-Req. IET720","elective":false,"displayName":"Taller Programación I"},{"term":7,"num":10,"code":"SIC-766","name":"INTELIGENCIA EMOCIONAL","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Inteligencia Emocional"},{"term":8,"num":1,"code":"ECO-525","name":"FINANZAS PERSONALES","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Finanzas Personales"},{"term":8,"num":2,"code":"IEL-910","name":"INSTRUMENTACION","cr":3,"ht":3,"hp":0,"prereqs":["IEL-410","IEL-415","MAT-360"],"coreqs":["IEL-915"],"reqText":"IEL410,IEL415,MAT360, Co-Req. IEL915","elective":false,"displayName":"Instrumentación"},{"term":8,"num":3,"code":"IEL-915","name":"TALLER INSTRUMENTACION","cr":1,"ht":0,"hp":2,"prereqs":["IEL-410","IEL-415","MAT-360"],"coreqs":["IEL-910"],"reqText":"IEL410,IEL415,MAT360, Co-Req. IEL910","elective":false,"displayName":"Taller Instrumentación"},{"term":8,"num":4,"code":"IET-741","name":"REDES DE TELECOMUNICACIONES","cr":3,"ht":3,"hp":0,"prereqs":["IET-546","IET-547","IET-720","IET-725"],"coreqs":["IET-746"],"reqText":"IET546,IET547,IET720,IET725, Co-Req. IET746","elective":false,"displayName":"Redes de Telecomunicaciones"},{"term":8,"num":5,"code":"IET-746","name":"LAB. REDES DE TELECOMUNICACIONES","cr":1,"ht":0,"hp":2,"prereqs":["IET-546","IET-547","IET-720","IET-725"],"coreqs":["IET-741"],"reqText":"IET546,IET547,IET720,IET725, Co-Req. IET741","elective":false,"displayName":"Lab. Redes de Telecomunicaciones"},{"term":8,"num":6,"code":"IET-806","name":"SISTEMAS EMBEBIDOS I","cr":3,"ht":3,"hp":0,"prereqs":["IET-720","IET-725"],"coreqs":["IET-807"],"reqText":"IET720,IET725, Co-Req. IET807","elective":false,"displayName":"Sistemas Embebidos I"},{"term":8,"num":7,"code":"IET-807","name":"LAB. SISTEMAS EMBEBIDOS I","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725"],"coreqs":["IET-806"],"reqText":"IET720,IET725, Co-Req. IET806","elective":false,"displayName":"Lab. Sistemas Embebidos I"},{"term":8,"num":8,"code":"IET-820","name":"PROGRAMACION II","cr":3,"ht":3,"hp":0,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-825"],"reqText":"IET720,IET725,MAT360, Co-Req. IET825","elective":false,"displayName":"Programación II"},{"term":8,"num":9,"code":"IET-825","name":"TALLER PROGRAMACION II","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-820"],"reqText":"IET720,IET725,MAT360, Co-Req. IET820","elective":false,"displayName":"Taller Programación II"},{"term":8,"num":10,"code":"IET-830","name":"BASE DE DATOS I","cr":2,"ht":2,"hp":0,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-832"],"reqText":"IET720,IET725,MAT360, Co-Req. IET832","elective":false,"displayName":"Base de Datos I"},{"term":8,"num":11,"code":"IET-832","name":"LAB. DE BASE DE DATOS I","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-830"],"reqText":"IET720,IET725,MAT360, Co-Req. IET830","elective":false,"displayName":"Lab. de Base de Datos I"},{"term":8,"num":12,"code":"IID-900","name":"INGENIERIA ECONOMICA","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ingeniería Económica"},{"term":9,"num":1,"code":"IEL-900","name":"CONTR. SIST. AUTOMATICOS","cr":3,"ht":3,"hp":0,"prereqs":["IEL-910","IEL-915"],"coreqs":["IEL-905"],"reqText":"IEL910,IEL915, Co-Req. IEL905","elective":false,"displayName":"Controles Sist. Automáticos"},{"term":9,"num":2,"code":"IEL-905","name":"TALLER DE CONTROLES DE SISTEMAS AUTOMATICOS","cr":1,"ht":0,"hp":2,"prereqs":["IEL-910","IEL-915"],"coreqs":["IEL-900"],"reqText":"IEL910,IEL915, Co-Req. IEL900","elective":false,"displayName":"Taller de Controles de Sistemas Automáticos"},{"term":9,"num":3,"code":"IET-700","name":"ELECTR. DE POTENCIA I","cr":3,"ht":3,"hp":0,"prereqs":["IET-410","IET-415","IET-806","IET-807"],"coreqs":["IET-705"],"reqText":"IET410,IET415,IET806,IET807, Co-Req. IET705","elective":false,"displayName":"Eléctr. de Potencia I"},{"term":9,"num":4,"code":"IET-705","name":"TALLER ELEC. POTENC. I","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","IET-806","IET-807"],"coreqs":["IET-700"],"reqText":"IET410,IET415,IET806,IET807, Co-Req. IET700","elective":false,"displayName":"Taller Eléc. Potencia I"},{"term":9,"num":5,"code":"IET-906","name":"SISTEMAS EMBEBIDOS II","cr":4,"ht":4,"hp":0,"prereqs":["IET-806","IET-807"],"coreqs":["IET-907"],"reqText":"IET806,IET807, Co-Req. IET907","elective":false,"displayName":"Sistemas Embebidos II"},{"term":9,"num":6,"code":"IET-907","name":"LAB. DE SISTEMAS EMBEBIDOS II","cr":1,"ht":0,"hp":2,"prereqs":["IET-806","IET-807"],"coreqs":["IET-906"],"reqText":"IET806,IET807, Co-Req. IET906","elective":false,"displayName":"Lab. de Sistemas Embebidos II"},{"term":9,"num":7,"code":"IET-908","name":"SEÑALES Y SISTEMAS","cr":4,"ht":3,"hp":2,"prereqs":["IET-546","IET-547","MAT-360"],"coreqs":[],"reqText":"IET546,IET547,MAT360","elective":false,"displayName":"Señales y Sistemas"},{"term":9,"num":8,"code":"IID-025","name":"DISEÑO Y EVALUACIÓN DE PROYECTOS","cr":3,"ht":3,"hp":0,"prereqs":["IID-900"],"coreqs":[],"reqText":"IID900","elective":false,"displayName":"Diseño y Evaluación de Proyectos"},{"term":10,"num":1,"code":"ADM-900","name":"FORMACION DE EMPRENDEDORES","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":9,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 9, incluido.","elective":false,"displayName":"Formación de Emprendedores"},{"term":10,"num":2,"code":"IET-810","name":"ELECTRONICA DE POTENCIA II","cr":3,"ht":3,"hp":0,"prereqs":["IET-670","IET-675","IET-700","IET-705","IET-906","IET-907"],"coreqs":["IET-815"],"reqText":"IET670,IET675,IET700,IET705,IET906,IET907, Co-Req. IET815","elective":false,"displayName":"Electrónica de Potencia II"},{"term":10,"num":3,"code":"IET-815","name":"TALLER ELEC. POT. II","cr":1,"ht":0,"hp":2,"prereqs":["IET-670","IET-675","IET-700","IET-705","IET-906","IET-907"],"coreqs":["IET-810"],"reqText":"IET670,IET675,IET700,IET705,IET906,IET907, Co-Req. IET810","elective":false,"displayName":"Taller Eléc. Potencia II"},{"term":10,"num":4,"code":"IET-912","name":"SISTEMAS DIGITALES AVANZADOS","cr":3,"ht":3,"hp":0,"prereqs":["IET-906","IET-907"],"coreqs":["IET-914"],"reqText":"IET906,IET907, Co-Req. IET914","elective":false,"displayName":"Sistemas Digitales Avanzados"},{"term":10,"num":5,"code":"IET-914","name":"LAB. SISTEMAS DIGITALES AVANZADOS","cr":1,"ht":0,"hp":2,"prereqs":["IET-906","IET-907"],"coreqs":["IET-912"],"reqText":"IET906,IET907, Co-Req. IET912","elective":false,"displayName":"Lab. Sistemas Digitales Avanzados"},{"term":10,"num":6,"code":"IET-918","name":"DISEÑO ELECTRONICO","cr":4,"ht":3,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":9,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 9, incluido.","elective":false,"displayName":"Diseño Electrónico"},{"term":10,"num":7,"code":"IET-960","name":"INSTR. ELECTRONICA","cr":3,"ht":3,"hp":0,"prereqs":["IEL-910","IEL-915","IET-700","IET-705"],"coreqs":["IET-965"],"reqText":"IEL910,IEL915,IET700,IET705, Co-Req. IET965","elective":false,"displayName":"Instrumentación Electrónica"},{"term":10,"num":8,"code":"IET-965","name":"TALLER INSTR. ELECTR.","cr":1,"ht":0,"hp":2,"prereqs":["IEL-910","IEL-915","IET-700","IET-705"],"coreqs":["IET-960"],"reqText":"IEL910,IEL915,IET700,IET705, Co-Req. IET960","elective":false,"displayName":"Taller Instrumentación Eléctr."},{"term":11,"num":1,"code":"DPG-010","name":"ANTEPROYECTO DE GRADO","cr":4,"ht":4,"hp":0,"prereqs":["ADM-900"],"coreqs":[],"reqText":"ADM900","elective":false,"displayName":"Anteproyecto de Grado"},{"term":11,"num":2,"code":"IET-922","name":"AUTOMATIZACION DE SISTEMAS INDUSTRIALES Y TECNOLOGICOS","cr":4,"ht":3,"hp":2,"prereqs":["IEL-900","IEL-910","IEL-915"],"coreqs":[],"reqText":"IEL900,IEL910,IEL915","elective":false,"displayName":"Automatización de Sistemas Industriales y Tecnológicos"},{"term":11,"num":3,"code":"IET-924","name":"DESARROLLO DE PROYECTOS ELECTRONICOS","cr":4,"ht":3,"hp":2,"prereqs":["IET-918"],"coreqs":[],"reqText":"IET918","elective":false,"displayName":"Desarrollo de Proyectos Electrónicos"},{"term":11,"num":4,"code":"IET-930","name":"INSTRUM. BIOMEDICA","cr":3,"ht":3,"hp":0,"prereqs":["IET-960","IET-965"],"coreqs":["IET-935"],"reqText":"IET960,IET965, Co-Req. IET935","elective":false,"displayName":"Instrumentación Biomédica"},{"term":11,"num":5,"code":"IET-935","name":"LAB. INSTRUMENTACION BIOMEDICA","cr":1,"ht":0,"hp":2,"prereqs":["IET-960","IET-965"],"coreqs":["IET-930"],"reqText":"IET960,IET965, Co-Req. IET930","elective":false,"displayName":"Lab. Instrumentación Biomédica"},{"term":12,"num":1,"code":"DPG-020","name":"PROYECTO DE GRADO","cr":6,"ht":6,"hp":0,"prereqs":[],"coreqs":[],"requiresUpToTerm":11,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 11, incluido.","elective":false,"displayName":"Proyecto de Grado"}],"electives":[{"term":0,"num":1,"code":"ADM800","name":"GERENCIA ADMINISTRATIVA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Gerencia Administrativa"},{"term":0,"num":2,"code":"DER676","name":"DERECHO LABORAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Derecho Laboral"},{"term":0,"num":3,"code":"ECO530","name":"ECONOMIA SOLIDARIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Economía Solidaria"},{"term":0,"num":4,"code":"IEL620","name":"CONTR. ELECTRICOS II-A","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":["IEL625"],"reqText":"Co-Req. IEL625","elective":true,"displayName":"Controles Eléctricos II-A"},{"term":0,"num":5,"code":"IEL625","name":"TALLER CONTR. ELECT. II-A","cr":2,"ht":0,"hp":3,"prereqs":[],"coreqs":["IEL620"],"reqText":"Co-Req. IEL620","elective":true,"displayName":"Taller Controles Eléct. II-A"},{"term":0,"num":6,"code":"IID240","name":"NEUMATICA I","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":["IID241"],"reqText":"Co-Req. IID241","elective":true,"displayName":"Neumática I"},{"term":0,"num":7,"code":"IID241","name":"LAB. NEUMATICA I","cr":1,"ht":0,"hp":2,"prereqs":[],"coreqs":["IID240"],"reqText":"Co-Req. IID240","elective":true,"displayName":"Lab. Neumática I"},{"term":0,"num":8,"code":"IMC260","name":"MECANICA VECTORIAL","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Mecánica Vectorial"},{"term":0,"num":9,"code":"MAT560","name":"PROGRAMACION LINEAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Programación Lineal"},{"term":0,"num":10,"code":"SIC994","name":"MANEJO DE CRISIS","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Manejo de Crisis"},{"term":0,"num":11,"code":"SIC996","name":"LIDERAZGO Y TRABAJO EN EQUIPO","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Liderazgo y Trabajo en Equipo"},{"term":0,"num":12,"code":"SOC100","name":"SOCIOLOGIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Sociología"},{"term":0,"num":13,"code":"SOC280","name":"ANTROPOLOGIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Antropología"},{"term":0,"num":14,"code":"SOC480","name":"ETIQUETA Y PROTOCOLO","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Etiqueta y Protocolo"}]};
-    const DEFAULT_CLOUD_URL = "";
+    const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbxV0gFZ9G1zMEsemCBoNsjAOpBdkpu4Xx0EdA4s_rSDtuof3MPzxJbavgbP_Q5uTWjSQQ/exec";
 
     const ALL_COURSES = [...PENSUM.courses, ...PENSUM.electives];
     const COURSE_MAP = Object.fromEntries(ALL_COURSES.map(c => [c.code, c]));
@@ -1561,10 +1565,12 @@
     };
 
     let saveTimer = null;
+    let isSaving = false;
+    let lastLocalMutationAt = 0;
 
     function init() {
       loadLocalState();
-      if (!state.cloudUrl && DEFAULT_CLOUD_URL) state.cloudUrl = DEFAULT_CLOUD_URL;
+      if (DEFAULT_CLOUD_URL) state.cloudUrl = DEFAULT_CLOUD_URL;
       const fromHash = loadStateFromUrlHash();
       applyTheme();
       renderAll();
@@ -1574,11 +1580,17 @@
         setSyncUI("busy", "Cargando...");
         loadFromCloud(false);
       } else if (state.cloudUrl) {
-        setSyncUI("busy", "Sincronizando");
+        setSyncUI("busy", "Cargando...");
         loadFromCloud(false);
       } else {
         setSyncUI("idle", "Google");
       }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && (IS_GAS || state.cloudUrl) && !isSaving && !saveTimer && Date.now() - lastLocalMutationAt > 5000) {
+          loadFromCloud(false, true);
+        }
+      });
     }
 
     function loadLocalState() {
@@ -1602,10 +1614,14 @@
         } catch (e) {}
       }
       if (!triggerCloud) return;
+      lastLocalMutationAt = Date.now();
       if (IS_GAS || state.cloudUrl) {
         clearTimeout(saveTimer);
         setSyncUI("busy", "Guardando...");
-        saveTimer = setTimeout(() => syncToCloud(false), 600);
+        saveTimer = setTimeout(() => {
+          saveTimer = null;
+          syncToCloud(false);
+        }, 650);
       }
     }
 
@@ -1678,57 +1694,90 @@
         updatedAt: state.updatedAt || new Date().toISOString()
       };
       if (IS_GAS) {
+        isSaving = true;
+        setSyncUI("busy", "Guardando...");
         google.script.run
-          .withSuccessHandler(() => { setSyncUI("ok", "Guardado"); if (manual) showToast("Guardado en Google Drive"); })
-          .withFailureHandler(() => { setSyncUI("idle", "Error"); if (manual) showToast("Error al guardar"); })
+          .withSuccessHandler(() => { isSaving = false; setSyncUI("ok", "Guardado"); if (manual) showToast("Guardado en Google Drive"); })
+          .withFailureHandler(() => { isSaving = false; setSyncUI("idle", "Error"); if (manual) showToast("Error al guardar"); })
           .saveState(payload);
         return;
       }
       if (state.cloudUrl) {
+        isSaving = true;
+        setSyncUI("busy", "Guardando...");
         fetch(state.cloudUrl, {
           method: "POST",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         })
-          .then(() => { setSyncUI("ok", "En la nube"); if (manual) showToast("Guardado en Google Drive"); })
-          .catch(() => setSyncUI("idle", "Google"));
+          .then(r => r.json())
+          .then(res => {
+            isSaving = false;
+            if (res && res.ok) {
+              setSyncUI("ok", "En la nube");
+              if (manual) showToast("Guardado en Google Drive");
+            } else {
+              setSyncUI("idle", "Reintentar");
+            }
+          })
+          .catch(() => {
+            isSaving = false;
+            setSyncUI("idle", "Sin conexión");
+            if (manual) showToast("No se pudo guardar en Google");
+          });
       }
     }
 
-    function loadFromCloud(manual) {
+    function applyCloudPayload(res, manual, silent) {
+      const cloudStatuses = (res && res.statuses) ? res.statuses : {};
+      const cloudCount = Object.keys(cloudStatuses).length;
+      const localCount = Object.keys(state.statuses || {}).length;
+
+      // Protect already-marked local subjects if Google Sheet is still empty on first sync
+      if (cloudCount === 0 && localCount > 0 && !manual) {
+        setSyncUI("busy", "Subiendo...");
+        syncToCloud(false);
+        if (!silent) showToast("Sincronizando tus materias con Google Drive...");
+        return;
+      }
+
+      state.statuses = cloudStatuses;
+      state.notes = (res && res.notes) ? res.notes : {};
+      if (res && res.pace && !isNaN(Number(res.pace))) {
+        state.pace = Math.max(3, Math.min(11, Number(res.pace)));
+      }
+      if (res && res.startTerm && TERM_CALENDAR.some(t => t.id === res.startTerm)) {
+        state.startTerm = res.startTerm;
+      }
+      if (res && typeof res.includeInProgress === "boolean") {
+        state.includeInProgress = res.includeInProgress;
+      }
+      if (res && res.updatedAt) state.updatedAt = res.updatedAt;
+      persistState(false);
+      renderAll();
+      setSyncUI("ok", "En la nube");
+      if (manual) showToast("Actualizado desde Google Drive");
+    }
+
+    function loadFromCloud(manual, silent = false) {
       if (IS_GAS) {
         google.script.run
-          .withSuccessHandler(res => {
-            if (res && res.statuses) {
-              state.statuses = res.statuses || {};
-              state.notes = res.notes || {};
-              if (res.pace) state.pace = Number(res.pace);
-              if (res.startTerm) state.startTerm = res.startTerm;
-              persistState(false);
-              renderAll();
-            }
-            setSyncUI("ok", "Guardado");
-            if (manual) showToast("Sincronizado con Google Drive");
-          })
+          .withSuccessHandler(res => applyCloudPayload(res, manual, silent))
           .withFailureHandler(() => setSyncUI("idle", "Error"))
           .getState();
         return;
       }
       if (state.cloudUrl) {
-        fetch(state.cloudUrl)
+        if (!silent) setSyncUI("busy", "Cargando...");
+        const sep = state.cloudUrl.includes("?") ? "&" : "?";
+        fetch(state.cloudUrl + sep + "_t=" + Date.now(), { redirect: "follow" })
           .then(r => r.json())
-          .then(res => {
-            if (res && res.statuses) {
-              state.statuses = res.statuses || {};
-              state.notes = res.notes || {};
-              if (res.pace) state.pace = Number(res.pace);
-              if (res.startTerm) state.startTerm = res.startTerm;
-              persistState(false);
-              renderAll();
-            }
-            setSyncUI("ok", "En la nube");
-          })
-          .catch(() => setSyncUI("idle", "Google"));
+          .then(res => applyCloudPayload(res, manual, silent))
+          .catch(() => {
+            setSyncUI("idle", "Offline");
+            if (manual) showToast("No se pudo leer desde Google");
+          });
       }
     }
 
