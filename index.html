@@ -3,82 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#fbfbfa" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pensum NGV" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2334d399' font-family='Arial,sans-serif' font-weight='800' font-size='21'%3ENGV%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2334d399' font-family='Arial,sans-serif' font-weight='800' font-size='21'%3ENGV%3C/text%3E%3C/svg%3E" />
   <title>NGV · Ingeniería Electrónica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbfbfa;
+      --bg: #eef2f6;
       --surface: #ffffff;
-      --surface-muted: #f3f3f1;
-      --surface-hover: #efefec;
-      --line: rgba(17, 24, 39, 0.08);
-      --line-strong: rgba(17, 24, 39, 0.14);
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
 
-      --ink: #111827;
-      --ink-2: #4b5563;
-      --ink-3: #71717a;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --ink-3: #64748b;
 
-      --green: #059669;
-      --green-bright: #10b981;
-      --green-soft: #ecfdf5;
-      --green-line: rgba(16, 185, 129, 0.28);
+      --hero-bg: #0f172a;
+      --hero-bg-2: #162235;
+      --hero-border: rgba(255, 255, 255, 0.10);
+      --hero-ink: #f8fafc;
+      --hero-muted: #94a3b8;
 
-      --amber: #d97706;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
       --amber-soft: #fffbeb;
-      --amber-line: rgba(217, 119, 6, 0.30);
+      --amber-border: #fde68a;
 
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
+      --slate-pill: #e2e8f0;
+      --slate-pill-ink: #334155;
+      --danger: #ef4444;
 
-      --danger: #dc2626;
-
-      --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px -4px rgba(17, 24, 39, 0.05);
-      --shadow-float: 0 20px 50px -12px rgba(17, 24, 39, 0.20);
-      --nav-glass: rgba(251, 251, 250, 0.84);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+      --shadow-hero: 0 22px 48px -18px rgba(15, 23, 42, 0.35);
       --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #0a0b0e;
-      --surface: #13151a;
-      --surface-muted: #1b1e26;
-      --surface-hover: #222630;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.15);
+      --bg: #070b12;
+      --surface: #111827;
+      --surface-2: #162032;
+      --surface-hover: #1e293b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
 
       --ink: #f8fafc;
-      --ink-2: #a1a1aa;
-      --ink-3: #71717a;
+      --ink-2: #cbd5e1;
+      --ink-3: #94a3b8;
 
-      --green: #34d399;
-      --green-bright: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.13);
-      --green-line: rgba(52, 211, 153, 0.32);
+      --hero-bg: #111827;
+      --hero-bg-2: #17253b;
+      --hero-border: rgba(148, 163, 184, 0.18);
+
+      --emerald: #34d399;
+      --emerald-dark: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.34);
 
       --amber: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-line: rgba(251, 191, 36, 0.32);
+      --amber-dark: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.34);
 
-      --blue: #60a5fa;
-      --blue-soft: rgba(59, 130, 246, 0.14);
-
-      --danger: #f87171;
-
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-      --shadow-float: 0 28px 60px -12px rgba(0, 0, 0, 0.72);
-      --nav-glass: rgba(10, 11, 14, 0.84);
+      --slate-pill: #1e293b;
+      --slate-pill-ink: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-hero: 0 24px 56px -16px rgba(0, 0, 0, 0.72);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    ::selection { background: var(--green-soft); color: var(--green); }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -88,344 +95,285 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.45;
       min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     .num { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--mono); }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
-
-    /* Minimal Top Navigation */
-    .nav {
+    /* Top Dark Executive Bar */
+    .topbar {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-bottom: 1px solid var(--hero-border);
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--nav-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
-    .logo {
-      width: 34px;
-      height: 34px;
+    .brand-badge {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
+      background: #10b981;
+      color: #052e16;
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      font-size: 13px;
+      letter-spacing: 0.03em;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    [data-theme="dark"] .logo {
-      background: #10b981;
-      color: #052e16;
-    }
-    .brand-name {
-      font-size: 14.5px;
+    .brand-title {
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .brand-ver {
-      font-size: 12px;
-      color: var(--ink-3);
-      font-weight: 500;
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--hero-muted);
     }
-    .nav-right {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
-
-    /* Clean Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 36px;
-      padding: 0 14px;
+    .tbtn {
+      height: 34px;
+      padding: 0 13px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
       white-space: nowrap;
     }
-    .btn:hover { background: var(--surface-hover); }
-    .btn:active { transform: scale(0.97); }
-    .btn-dark {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: transparent;
+    .tbtn:hover { background: rgba(255, 255, 255, 0.14); }
+    .tbtn:active { transform: scale(0.97); }
+    .tbtn-emerald {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e16;
+      font-weight: 700;
     }
-    .btn-dark:hover { opacity: 0.9; background: var(--ink); }
-    .btn-green {
-      background: var(--green-bright);
-      color: #ffffff;
-      border-color: transparent;
-    }
-    .btn-green:hover { background: var(--green); }
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--ink-2);
-    }
-    .btn-ghost:hover { background: var(--surface-muted); color: var(--ink); }
-    .btn-circle {
-      width: 36px;
-      padding: 0;
-    }
-    .btn-sm {
-      height: 32px;
-      padding: 0 12px;
-      font-size: 12.5px;
-    }
+    .tbtn-emerald:hover { background: #34d399; }
+    .tbtn-icon { width: 34px; padding: 0; justify-content: center; }
 
     .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--ink-3);
+      background: #94a3b8;
     }
-    .sync-dot.ok { background: var(--green-bright); }
-    .sync-dot.busy { background: var(--amber); }
+    .sync-dot.ok { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); }
+    .sync-dot.busy { background: #fbbf24; }
 
-    /* Main Container */
+    /* Main Wrap */
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 36px 24px 96px;
+      padding: 22px 20px 88px;
     }
 
-    /* Editorial Hero Summary (Zero nested cards!) */
+    /* Executive Dark Hero Dashboard */
     .hero {
-      padding-bottom: 30px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
+      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+      color: var(--hero-ink);
+      border-radius: 22px;
+      padding: 26px 28px 22px;
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 24px;
+      border: 1px solid var(--hero-border);
     }
     .hero-top {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .hero-big {
+    .hero-main {
       display: flex;
       align-items: baseline;
       gap: 16px;
       flex-wrap: wrap;
     }
     .hero-pct {
-      font-size: clamp(44px, 7vw, 64px);
+      font-size: clamp(42px, 6.5vw, 58px);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 0.95;
-      color: var(--ink);
+      line-height: 1;
+      color: #ffffff;
     }
-    .hero-caption {
-      font-size: 16px;
+    .hero-desc {
+      font-size: 15px;
+      color: var(--hero-muted);
       font-weight: 500;
-      color: var(--ink-2);
     }
-    .hero-caption strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-    .hero-right-ctl {
+    .hero-desc strong { color: #ffffff; font-weight: 700; }
+
+    .hero-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .seg-mini {
+    .goal-pill {
       display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .goal-pill.reached {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+    .hero-seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
       padding: 3px;
       border-radius: 999px;
-      background: var(--surface-muted);
     }
-    .seg-mini button {
+    .hero-seg button {
       border: none;
       background: transparent;
+      color: #94a3b8;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-2);
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .seg-mini button.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    .hero-seg button.active {
+      background: #ffffff;
+      color: #0f172a;
     }
 
-    /* Full-width sculpted progress bar */
-    .progress-rail {
-      width: 100%;
+    /* Progress Rail */
+    .rail {
       height: 10px;
       border-radius: 999px;
-      background: var(--surface-muted);
+      background: rgba(255, 255, 255, 0.10);
       overflow: hidden;
-      margin-bottom: 26px;
       position: relative;
+      margin-bottom: 22px;
     }
-    .progress-bar-approved {
+    .rail-approved {
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: var(--green-bright);
+      left: 0; top: 0; bottom: 0;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
       border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 2;
     }
-    .progress-bar-inprog {
+    .rail-inprog {
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: var(--amber);
-      opacity: 0.45;
+      left: 0; top: 0; bottom: 0;
+      background: #f59e0b;
+      opacity: 0.5;
       border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
 
-    /* Clean 4-column editorial metrics row */
-    .metrics-row {
+    /* Hero 4 Metrics */
+    .hero-stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
     }
-    .metric {
+    .hstat {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .metric-label {
-      font-size: 12.5px;
+    .hstat-lbl {
+      font-size: 12px;
+      color: var(--hero-muted);
       font-weight: 500;
-      color: var(--ink-3);
     }
-    .metric-value {
-      font-size: 26px;
+    .hstat-val {
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
+      color: #ffffff;
       line-height: 1.15;
     }
-    .metric-value.green { color: var(--green); }
-    .metric-sub {
-      font-size: 12.5px;
-      color: var(--ink-2);
+    .hstat-val.green { color: #34d399; }
+    .hstat-val.amber { color: #fbbf24; }
+    .hstat-sub {
+      font-size: 12px;
+      color: var(--hero-muted);
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    /* Inline Pace Stepper */
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: var(--surface-muted);
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.10);
       border-radius: 999px;
       padding: 2px;
     }
     .stepper button {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: none;
-      background: var(--surface);
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       font-weight: 700;
       font-size: 13px;
-      line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
-    .stepper button:hover { background: var(--ink); color: var(--bg); }
+    .stepper button:hover { background: #10b981; color: #052e16; }
     .stepper span {
-      padding: 0 7px;
-      font-size: 12px;
+      padding: 0 6px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Quiet 33-course onboarding strip */
-    .goal-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 24px;
-    }
-    .goal-strip.done {
-      background: var(--green-soft);
-    }
-    .goal-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .goal-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 12.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .goal-strip.done .goal-pill {
-      background: var(--green-bright);
       color: #ffffff;
     }
-    .goal-text {
-      font-size: 13.5px;
-      color: var(--ink-2);
-    }
-    .goal-text strong { color: var(--ink); }
 
-    /* Navigation Tabs & Search */
-    .controls-bar {
+    /* Main Workspace Navigation */
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -433,18 +381,21 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    .main-tabs {
+    .view-tabs {
       display: inline-flex;
-      background: var(--surface-muted);
+      background: var(--surface);
       padding: 4px;
-      border-radius: 999px;
-      gap: 2px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      gap: 3px;
+      flex-wrap: wrap;
     }
-    .main-tab {
+    .vtab {
       border: none;
       background: transparent;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 8px 15px;
+      border-radius: 10px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-2);
@@ -452,35 +403,42 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
-    .main-tab:hover { color: var(--ink); }
-    .main-tab.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    .vtab:hover { color: var(--ink); background: var(--surface-hover); }
+    .vtab.active {
+      background: var(--ink);
+      color: var(--surface);
     }
-    .pill-badge {
+    .vtab .cnt {
       font-size: 11px;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 999px;
-      background: var(--surface-muted);
+      background: var(--surface-hover);
       color: var(--ink-2);
     }
-    .main-tab.active .pill-badge {
-      background: var(--green-soft);
-      color: var(--green);
+    .vtab.active .cnt {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .vtab.active {
+      background: #10b981;
+      color: #052e16;
+    }
+    [data-theme="dark"] .vtab.active .cnt {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
     }
 
-    .search-box {
+    .search-wrap {
       position: relative;
       width: 280px;
       max-width: 100%;
     }
-    .search-box svg {
+    .search-wrap svg {
       position: absolute;
-      left: 13px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       width: 15px;
@@ -488,35 +446,35 @@
       color: var(--ink-3);
       pointer-events: none;
     }
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      height: 38px;
+      height: 40px;
       padding: 0 14px 0 36px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      border: 1px solid var(--border);
       background: var(--surface);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
     }
-    .search-box input:focus { border-color: var(--ink); }
+    .search-wrap input:focus { border-color: var(--emerald-dark); }
 
-    /* Cuatrimestre Selector Strip */
-    .term-nav {
+    /* Cuatrimestre Pill Bar */
+    .term-strip {
       display: flex;
       align-items: center;
       gap: 7px;
       overflow-x: auto;
-      padding: 4px 2px 12px;
-      margin-bottom: 16px;
+      padding: 2px 0 14px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .term-nav::-webkit-scrollbar { display: none; }
-    .term-chip {
-      border: 1px solid var(--line);
+    .term-strip::-webkit-scrollbar { display: none; }
+    .tchip {
+      border: 1px solid var(--border);
       background: var(--surface);
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 8px 13px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 600;
       color: var(--ink-2);
@@ -524,160 +482,198 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .tchip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .tchip.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    [data-theme="dark"] .tchip.active {
+      background: #f8fafc;
+      border-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tchip.complete:not(.active) {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+    .tchip .frac { font-size: 11px; opacity: 0.72; }
+
+    /* Action Buttons (General) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 7px;
-      transition: all 0.15s ease;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-emerald {
+      background: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+      color: #ffffff;
+    }
+    .btn-emerald:hover { background: var(--emerald); border-color: var(--emerald); }
+    .btn-sm { height: 33px; padding: 0 12px; font-size: 12.5px; }
+
+    /* 3-State Segmented Switch: Pendiente | Cursando | Aprobada */
+    .state-seg {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
       flex-shrink: 0;
     }
-    .term-chip:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-    .term-chip.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    .term-chip .mini-frac {
-      font-size: 11px;
-      opacity: 0.72;
+    .state-seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 600;
+      color: var(--ink-3);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
     }
-    .term-chip.completed:not(.active) {
-      border-color: var(--green-line);
-      background: var(--green-soft);
-      color: var(--green);
+    .state-seg button:hover { color: var(--ink); }
+    .state-seg button.active-pending {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
     }
-    .check-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green-bright);
+    .state-seg button.active-inprogress {
+      background: var(--amber);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.30);
     }
-    .term-chip.active .check-dot { background: #34d399; }
+    .state-seg button.active-approved {
+      background: var(--emerald-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.30);
+    }
 
-    /* Term Section Header */
-    .term-section {
-      margin-bottom: 34px;
-    }
-    .term-head {
+    /* Pensum Dashboard Cards (Clean, High-Contrast, Crisp) */
+    .term-block { margin-bottom: 30px; }
+    .term-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .term-head h2 {
+    .term-header h2 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: -0.025em;
     }
-    .term-head-sub {
+    .term-header-sub {
       font-size: 13px;
       color: var(--ink-3);
       margin-top: 2px;
       font-weight: 500;
     }
 
-    /* Spacious Course Cards Grid */
-    .courses-grid {
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    .course-card {
+    .ccard {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid transparent;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-      position: relative;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
-    .course-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
+    .ccard:hover { border-color: var(--border-strong); }
+    .ccard.is-approved {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
     }
-    .course-card.approved {
-      background: var(--green-soft);
-      border-color: var(--green-line);
-      box-shadow: none;
-    }
-    .course-card.inprogress {
+    .ccard.is-inprogress {
       background: var(--amber-soft);
-      border-color: var(--amber-line);
-      box-shadow: none;
+      border-color: var(--amber-border);
     }
-    .course-card.locked:not(.approved):not(.inprogress) {
-      opacity: 0.78;
-    }
-
-    .cc-top {
+    .ccard-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .cc-code-wrap {
+    .ccard-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-wrap: wrap;
     }
-    .cc-code {
+    .code-tag {
       font-family: var(--mono);
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--ink-3);
-      letter-spacing: 0.01em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--slate-pill);
+      color: var(--slate-pill-ink);
     }
-    .course-card.approved .cc-code { color: var(--green); }
-    .course-card.inprogress .cc-code { color: var(--amber); }
-
-    .cc-credits {
+    .ccard.is-approved .code-tag {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-dark);
+    }
+    .ccard.is-inprogress .code-tag {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--amber-dark);
+    }
+    .cr-tag {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-3);
-      background: var(--surface-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
     }
-    .course-card.approved .cc-credits {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-    }
-    .cc-info-btn {
+    .info-icon-btn {
       width: 28px;
       height: 28px;
-      border-radius: 50%;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: var(--ink-3);
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.14s ease, color 0.14s ease;
     }
-    .cc-info-btn:hover {
-      background: var(--surface-muted);
-      color: var(--ink);
-    }
+    .info-icon-btn:hover { background: var(--surface-hover); color: var(--ink); }
 
-    .cc-title {
-      font-size: 15.5px;
+    .ccard-title {
+      margin: -2px 0 0;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.015em;
-      color: var(--ink);
       line-height: 1.3;
-      margin: -4px 0 0;
     }
-
-    .cc-bottom {
+    .ccard-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -685,135 +681,178 @@
       flex-wrap: wrap;
       padding-top: 2px;
     }
-    .cc-hint {
+    .req-hint {
       font-size: 12px;
       color: var(--ink-3);
       font-weight: 500;
       min-width: 0;
+      flex: 1;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
     }
-    .cc-hint.ready { color: var(--green); font-weight: 600; }
+    .req-hint.ok { color: var(--emerald-dark); font-weight: 600; }
 
-    /* UNMISTAKABLE Action Buttons on every card */
-    .cc-actions {
+    /* DEDICATED LISTADO VIEW (for Aprobadas & Faltan — distinct from Dashboard cards!) */
+    .list-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .list-top {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+    }
+    .list-top h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .list-top p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .sub-filters {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
-    .act-btn {
-      height: 32px;
-      padding: 0 13px;
+    .sfilter {
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-    .act-btn:hover {
-      border-color: var(--green-bright);
-      color: var(--green);
-      background: var(--green-soft);
-    }
-    .act-btn:active { transform: scale(0.95); }
-    .act-btn.is-approved {
-      background: var(--green-bright);
-      border-color: var(--green-bright);
-      color: #ffffff;
-    }
-    .act-btn.is-approved:hover {
-      background: var(--green);
-      border-color: var(--green);
-      color: #ffffff;
-    }
-    .act-btn-sec {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: var(--surface-muted);
-      color: var(--ink-2);
       font-size: 12px;
       font-weight: 600;
+      color: var(--ink-2);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .act-btn-sec:hover { color: var(--amber); background: var(--amber-soft); }
-    .act-btn-sec.is-inprog {
-      background: var(--amber);
-      color: #ffffff;
+    .sfilter.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
     }
 
-    /* Projection View */
+    .list-table-head {
+      display: grid;
+      grid-template-columns: 44px 96px 1fr 110px 62px 248px;
+      gap: 12px;
+      padding: 10px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .list-row {
+      display: grid;
+      grid-template-columns: 44px 96px 1fr 110px 62px 248px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover { background: var(--surface-hover); }
+    .list-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+    .list-name-wrap {
+      min-width: 0;
+    }
+    .list-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .list-name:hover { text-decoration: underline; }
+    .list-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 1px;
+    }
+    .list-sub.ready { color: var(--emerald-dark); font-weight: 600; }
+    .list-term {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .list-cr {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-align: center;
+    }
+
+    /* Projection Grid */
     .proj-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 18px;
     }
     .panel {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--shadow-card);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .panel h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .panel p.lead {
-      margin: 0 0 18px;
-      font-size: 13.5px;
-      color: var(--ink-2);
-    }
-    .form-row {
+    .panel h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .panel .lead { margin: 0 0 16px; font-size: 13px; color: var(--ink-3); }
+    .prow {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
-    .form-row:last-child { border-bottom: none; }
-    .form-row select {
+    .prow:last-child { border-bottom: none; }
+    .prow select {
       height: 34px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line-strong);
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
     }
-    .chain-item {
+    .chain-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-muted);
-      margin-bottom: 8px;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
       cursor: pointer;
-      transition: background 0.14s ease;
     }
-    .chain-item:hover { background: var(--surface-hover); }
-    .chain-idx {
+    .chain-row:hover { border-color: var(--emerald-dark); }
+    .chain-n {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--ink);
-      color: var(--bg);
+      background: #0f172a;
+      color: #ffffff;
       font-size: 11.5px;
       font-weight: 700;
       display: grid;
@@ -821,22 +860,22 @@
       flex-shrink: 0;
     }
 
-    /* Empty State */
+    /* Empty */
     .empty {
       text-align: center;
-      padding: 64px 24px;
+      padding: 54px 20px;
       color: var(--ink-3);
     }
     .empty h3 { margin: 0 0 6px; color: var(--ink); font-size: 16px; }
     .empty p { margin: 0; font-size: 13.5px; }
 
-    /* Clean Modal / Sheet */
+    /* Modal */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(10, 11, 14, 0.45);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -845,65 +884,56 @@
     .backdrop.open { display: flex; }
     .sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 510px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow-float);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .sheet-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .sheet-head h2 {
-      margin: 4px 0 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-    .dep-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .sheet-head h2 { margin: 4px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .dep-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .dep-tag {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
     .dep-tag.met {
-      background: var(--green-soft);
-      border-color: var(--green-line);
-      color: var(--green);
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
     }
     .field-lbl {
       display: block;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-3);
       margin-bottom: 6px;
     }
     .input, .textarea {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
       font-size: 13.5px;
       outline: none;
     }
-    .input:focus, .textarea:focus { border-color: var(--ink); }
-    .textarea { resize: vertical; min-height: 78px; }
+    .input:focus, .textarea:focus { border-color: var(--emerald-dark); }
+    .textarea { resize: vertical; min-height: 76px; }
 
     /* Toast */
     .toast {
@@ -912,203 +942,198 @@
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 80;
-      background: var(--ink);
-      color: var(--bg);
+      background: #0f172a;
+      color: #ffffff;
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-float);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 860px) {
-      .metrics-row { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-      .courses-grid { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
       .proj-grid { grid-template-columns: 1fr; }
+      .list-table-head { display: none; }
+      .list-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 14px 16px;
+      }
+      .list-cr { text-align: left; }
     }
-    @media (max-width: 560px) {
-      .nav-inner { padding: 10px 16px; }
-      .wrap { padding: 24px 16px 84px; }
-      .search-box { width: 100%; }
+    @media (max-width: 580px) {
+      .wrap { padding: 16px 14px 80px; }
+      .hero { padding: 20px 18px 18px; border-radius: 18px; }
+      .search-wrap { width: 100%; }
       .hide-sm { display: none; }
-      .hero-pct { font-size: 46px; }
-      .metric-value { font-size: 22px; }
+      .state-seg button { padding: 5px 8px; font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="logo">NGV</div>
+        <div class="brand-badge">NGV</div>
         <div>
-          <div class="brand-name">Ingeniería Electrónica</div>
-          <div class="brand-ver">Pensum v.12023</div>
+          <div class="brand-title">Ingeniería Electrónica</div>
+          <div class="brand-sub">Pensum v.12023 · 12 Cuatrimestres</div>
         </div>
       </div>
-      <div class="nav-right">
-        <button class="btn btn-dark btn-sm" onclick="copyShareLink()" title="Copia un enlace con tus materias marcadas">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>Guardar enlace</span>
+      <div class="topbar-actions">
+        <button class="tbtn tbtn-emerald" onclick="copyShareLink()" title="Copia un enlace con todas las materias marcadas">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Compartir avance</span>
         </button>
-        <button id="syncBtn" class="btn btn-sm" onclick="openCloudModal()" title="Google Drive / Respaldo">
+        <button class="tbtn" onclick="openCloudModal()" title="Conectar Google Drive o respaldar">
           <span id="syncDot" class="sync-dot"></span>
           <span id="syncLabel" class="hide-sm">Google</span>
         </button>
-        <button class="btn btn-ghost btn-circle" onclick="toggleTheme()" title="Cambiar tema">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="tbtn tbtn-icon" onclick="toggleTheme()" title="Tema claro / oscuro">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Hero Progress Summary -->
+    <!-- Executive Dark Hero -->
     <section class="hero">
       <div class="hero-top">
-        <div class="hero-big">
+        <div class="hero-main">
           <div id="heroPct" class="hero-pct num">0.0%</div>
-          <div id="heroCaption" class="hero-caption"><strong>0</strong> de 104 materias aprobadas</div>
+          <div id="heroDesc" class="hero-desc"><strong>0</strong> de 104 materias aprobadas</div>
         </div>
-        <div class="hero-right-ctl">
-          <div class="seg-mini">
-            <button id="modeCoursesBtn" class="active" onclick="setRingMode('courses')">Por materias</button>
-            <button id="modeCreditsBtn" onclick="setRingMode('credits')">Por créditos</button>
+        <div class="hero-right">
+          <span id="goalPill" class="goal-pill num">Meta inicial: 0 / 33 aprobadas</span>
+          <div class="hero-seg">
+            <button id="modeCoursesBtn" class="active" onclick="setRingMode('courses')">Materias</button>
+            <button id="modeCreditsBtn" onclick="setRingMode('credits')">Créditos</button>
           </div>
         </div>
       </div>
 
-      <div class="progress-rail">
-        <div id="barApproved" class="progress-bar-approved" style="width:0%"></div>
-        <div id="barInProg" class="progress-bar-inprog" style="width:0%"></div>
+      <div class="rail">
+        <div id="barApproved" class="rail-approved" style="width:0%"></div>
+        <div id="barInProg" class="rail-inprog" style="width:0%"></div>
       </div>
 
-      <div class="metrics-row">
-        <div class="metric">
-          <span class="metric-label">Aprobadas</span>
-          <span id="mApproved" class="metric-value green num">0</span>
-          <span id="mApprovedSub" class="metric-sub num">de 104 obligatorias</span>
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-lbl">Aprobadas</span>
+          <span id="sApproved" class="hstat-val green num">0</span>
+          <span id="sApprovedSub" class="hstat-sub num">de 104 obligatorias</span>
         </div>
-        <div class="metric">
-          <span class="metric-label">Faltan por pasar</span>
-          <span id="mRemaining" class="metric-value num">104</span>
-          <span id="mRemainingSub" class="metric-sub num">254 créditos pendientes</span>
+        <div class="hstat">
+          <span class="hstat-lbl">Faltan por aprobar</span>
+          <span id="sRemaining" class="hstat-val num">104</span>
+          <span id="sRemainingSub" class="hstat-sub num">254 créditos restantes</span>
         </div>
-        <div class="metric">
-          <span class="metric-label">Créditos acumulados</span>
-          <span id="mCredits" class="metric-value num">0</span>
-          <span id="mCreditsSub" class="metric-sub num">de 254 (0.0%)</span>
+        <div class="hstat">
+          <span class="hstat-lbl">Créditos aprobados</span>
+          <span id="sCredits" class="hstat-val num">0</span>
+          <span id="sCreditsSub" class="hstat-sub num">de 254 (0.0%)</span>
         </div>
-        <div class="metric">
-          <span class="metric-label">Estimado de graduación</span>
-          <span id="mGradDate" class="metric-value num">—</span>
-          <span class="metric-sub">
-            <span id="mGradSub" class="num">—</span>
+        <div class="hstat">
+          <span class="hstat-lbl">Estimado de graduación</span>
+          <span id="sGradDate" class="hstat-val amber num">—</span>
+          <span class="hstat-sub">
+            <span id="sGradSub" class="num">—</span>
             <span class="stepper" title="Ajustar materias por cuatrimestre">
-              <button onclick="stepPace(-1)" aria-label="Menos materias">−</button>
+              <button onclick="stepPace(-1)">−</button>
               <span id="paceMini" class="num">7/cuatr.</span>
-              <button onclick="stepPace(1)" aria-label="Más materias">+</button>
+              <button onclick="stepPace(1)">+</button>
             </span>
           </span>
         </div>
       </div>
     </section>
 
-    <!-- Quiet 33-course marking guide -->
-    <section id="goalStrip" class="goal-strip" style="display:none;">
-      <div class="goal-left">
-        <span id="goalPill" class="goal-pill num">0 / 33</span>
-        <div id="goalText" class="goal-text">
-          Toca el botón <strong>✓ Aprobar</strong> en cada materia que NGV ya pasó, o marca un cuatrimestre completo.
-        </div>
-      </div>
-      <button class="btn btn-ghost btn-sm" onclick="dismissOnboarding()">Ocultar</button>
-    </section>
-
-    <!-- Controls: 3 clean views + search -->
-    <section class="controls-bar">
-      <div class="main-tabs">
-        <button class="main-tab active" data-view="pensum" onclick="switchView('pensum')">
+    <!-- Navigation Tabs + Search -->
+    <section class="nav-bar">
+      <div class="view-tabs">
+        <button class="vtab active" data-view="pensum" onclick="switchView('pensum')">
           Pensum
         </button>
-        <button class="main-tab" data-view="available" onclick="switchView('available')">
-          Disponibles <span id="tabAvailCount" class="pill-badge num">0</span>
+        <button class="vtab" data-view="approvedList" onclick="switchView('approvedList')">
+          Aprobadas <span id="tabApprCnt" class="cnt num">0</span>
         </button>
-        <button class="main-tab" data-view="projection" onclick="switchView('projection')">
+        <button class="vtab" data-view="remainingList" onclick="switchView('remainingList')">
+          Faltan <span id="tabRemCnt" class="cnt num">104</span>
+        </button>
+        <button class="vtab" data-view="projection" onclick="switchView('projection')">
           Proyección
         </button>
       </div>
-      <div class="search-box">
+      <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="searchInput" type="text" placeholder="Buscar materia o código..." oninput="onSearch(this.value)" />
       </div>
     </section>
 
-    <!-- Horizontal Cuatrimestre Selector (only in Pensum view) -->
-    <nav id="termNav" class="term-nav"></nav>
+    <!-- Cuatrimestre Strip (Pensum view) -->
+    <nav id="termStrip" class="term-strip"></nav>
 
-    <!-- Main Dynamic View -->
+    <!-- Dynamic Workspace -->
     <section id="mainContent"></section>
   </main>
 
-  <!-- Course Details Sheet -->
+  <!-- Course Detail Modal -->
   <div id="detailModal" class="backdrop" onclick="if(event.target===this) closeModal('detailModal')">
     <div class="sheet">
       <div class="sheet-head">
         <div>
-          <span id="detailCode" class="cc-code"></span>
+          <span id="detailCode" class="code-tag"></span>
           <h2 id="detailName"></h2>
           <div id="detailMeta" style="font-size:13px;color:var(--ink-3);margin-top:4px;"></div>
         </div>
-        <button class="btn btn-ghost btn-circle" onclick="closeModal('detailModal')">&times;</button>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
-        <button id="dBtnApproved" class="btn btn-sm" onclick="setDetailStatus('approved')">✓ Aprobada</button>
-        <button id="dBtnProgress" class="btn btn-sm" onclick="setDetailStatus('inprogress')">Cursando</button>
-        <button id="dBtnPending" class="btn btn-sm" onclick="setDetailStatus('pending')">Pendiente</button>
+        <button class="btn btn-sm" onclick="closeModal('detailModal')">&times;</button>
       </div>
 
       <div style="margin-bottom:18px;">
+        <span class="field-lbl">Estado actual</span>
+        <div id="detailStateSeg"></div>
+      </div>
+
+      <div style="margin-bottom:16px;">
         <span class="field-lbl">Prerrequisitos y co-requisitos</span>
         <div id="detailReqText" style="font-size:13px;color:var(--ink-2);"></div>
         <div id="detailPrereqs" class="dep-wrap"></div>
       </div>
 
-      <div style="margin-bottom:18px;">
+      <div style="margin-bottom:16px;">
         <span class="field-lbl">Materias que desbloquea</span>
         <div id="detailUnlocks" class="dep-wrap"></div>
       </div>
 
       <div>
-        <label class="field-lbl" for="detailNote">Nota personal (opcional)</label>
-        <textarea id="detailNote" class="textarea" placeholder="Ej: Aprobada con 95 en Ene–Abr 2026..." oninput="saveNote(this.value)"></textarea>
+        <label class="field-lbl" for="detailNote">Nota personal (calificación, cuatrimestre, profesor...)</label>
+        <textarea id="detailNote" class="textarea" placeholder="Ej: Aprobada en Ene–Abr 2026 con 94..." oninput="saveNote(this.value)"></textarea>
       </div>
     </div>
   </div>
 
-  <!-- Google Cloud & Backup Sheet -->
+  <!-- Cloud & Backup Modal -->
   <div id="cloudModal" class="backdrop" onclick="if(event.target===this) closeModal('cloudModal')">
     <div class="sheet">
       <div class="sheet-head">
         <div>
           <h2 style="margin:0;">Guardar y Sincronizar</h2>
-          <div style="font-size:13px;color:var(--ink-3);margin-top:3px;">Lleva el avance en tu celular, PC o Google Drive</div>
+          <div style="font-size:13px;color:var(--ink-3);margin-top:3px;">Sincroniza en Google Drive o comparte el avance por enlace</div>
         </div>
-        <button class="btn btn-ghost btn-circle" onclick="closeModal('cloudModal')">&times;</button>
+        <button class="btn btn-sm" onclick="closeModal('cloudModal')">&times;</button>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
-        <button class="btn btn-green" onclick="copyShareLink(); closeModal('cloudModal');">Copiar enlace con todas las marcas</button>
-        <button class="btn" onclick="exportCSV()">Exportar tabla para Google Sheets (.csv)</button>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+        <button class="btn btn-emerald" onclick="copyShareLink(); closeModal('cloudModal');">Copiar enlace con todas las materias marcadas</button>
+        <button class="btn" onclick="exportCSV()">Exportar listado a Google Sheets (.csv)</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button class="btn" onclick="exportJSON()">Respaldo JSON</button>
           <label class="btn" style="cursor:pointer;">
@@ -1118,22 +1143,22 @@
         </div>
       </div>
 
-      <div id="cloudNativeBox" style="display:none;padding:12px 14px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600;margin-bottom:14px;">
-        Conectado directamente a Google Drive (Apps Script). Cada cambio se guarda solo.
+      <div id="cloudNativeBox" style="display:none;padding:12px 14px;border-radius:12px;background:var(--emerald-soft);color:var(--emerald-dark);font-size:13px;font-weight:600;margin-bottom:14px;">
+        Conectado nativamente a Google Drive (Apps Script).
       </div>
 
-      <div id="cloudUrlBox" style="padding-top:14px;border-top:1px solid var(--line);">
-        <label class="field-lbl" for="cloudUrlInput">Opcional: URL de tu Google Apps Script (sincronización automática con Sheets)</label>
+      <div id="cloudUrlBox" style="padding-top:14px;border-top:1px solid var(--border);">
+        <label class="field-lbl" for="cloudUrlInput">URL de Google Apps Script (/exec) para sincronización automática</label>
         <input id="cloudUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-dark btn-sm" onclick="saveCloudUrl()">Conectar</button>
-          <button class="btn btn-ghost btn-sm" onclick="disconnectCloudUrl()">Desconectar</button>
+          <button class="btn btn-emerald btn-sm" onclick="saveCloudUrl()">Conectar Google</button>
+          <button class="btn btn-sm" onclick="disconnectCloudUrl()">Desconectar</button>
         </div>
       </div>
 
-      <div style="padding-top:16px;margin-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+      <div style="padding-top:14px;margin-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
         <span id="lastSavedText" style="font-size:12px;color:var(--ink-3);"></span>
-        <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="resetAll()">Reiniciar todo</button>
+        <button class="btn btn-sm" style="color:var(--danger);border-color:rgba(239,68,68,0.3);" onclick="resetAll()">Reiniciar todo</button>
       </div>
     </div>
   </div>
@@ -1142,6 +1167,8 @@
 
   <script>
     const PENSUM = {"meta":{"estudiante":"NGV","carrera":"Ingeniería Electrónica","carrera_pdf":"ING. ELECTRONICA","titulo":"Ingeniero en Electrónica","version":"12023","facultad":"Arquitectura e Ingeniería","regimen":"Cuatrimestral (3 cuatrimestres por año)","cuatrimestres_totales":12,"materias_obligatorias":104,"creditos_obligatorios":254,"materias_aprobadas_objetivo_inicial":33},"terms":[{"id":1,"name":"Primer Cuatrimestre","short":"C1","totals":{"cr":27,"ht":24,"hp":6}},{"id":2,"name":"Segundo Cuatrimestre","short":"C2","totals":{"cr":23,"ht":22,"hp":10}},{"id":3,"name":"Tercer Cuatrimestre","short":"C3","totals":{"cr":23,"ht":24,"hp":6}},{"id":4,"name":"Cuarto Cuatrimestre","short":"C4","totals":{"cr":26,"ht":26,"hp":8}},{"id":5,"name":"Quinto Cuatrimestre","short":"C5","totals":{"cr":23,"ht":24,"hp":6}},{"id":6,"name":"Sexto Cuatrimestre","short":"C6","totals":{"cr":23,"ht":23,"hp":8}},{"id":7,"name":"Séptimo Cuatrimestre","short":"C7","totals":{"cr":23,"ht":17,"hp":11}},{"id":8,"name":"Octavo Cuatrimestre","short":"C8","totals":{"cr":25,"ht":20,"hp":10}},{"id":9,"name":"Noveno Cuatrimestre","short":"C9","totals":{"cr":20,"ht":16,"hp":8}},{"id":10,"name":"Décimo Cuatrimestre","short":"C10","totals":{"cr":19,"ht":14,"hp":10}},{"id":11,"name":"Décimo Primer Cuatrimestre","short":"C11","totals":{"cr":16,"ht":13,"hp":6}},{"id":12,"name":"Décimo Segundo Cuatrimestre","short":"C12","totals":{"cr":6,"ht":6,"hp":0}}],"courses":[{"term":1,"num":1,"code":"ESP-181","name":"LENGUA ESPAÑOLA I","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Lengua Española I"},{"term":1,"num":2,"code":"IET-101","name":"INTRODUCCIÓN A LA INGENIERIA ELECTRONICA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Introducción a la Ingeniería Electrónica"},{"term":1,"num":3,"code":"IET-102","name":"PROCESAMIENTO DE DATOS","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Procesamiento de Datos"},{"term":1,"num":4,"code":"IET-192","name":"FUNDAMENTOS DE FISICA ELECTRICA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Fundamentos de Física Eléctrica"},{"term":1,"num":5,"code":"IMC-102","name":"DIBUJO ASISTIDO POR COMPUTADORAS","cr":4,"ht":3,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Dibujo Asistido por Computadoras"},{"term":1,"num":6,"code":"MAT-160","name":"PRE-CALCULO","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Pre-Cálculo"},{"term":1,"num":7,"code":"MED-750","name":"QUIMICA INORGANICA I","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":["MED-755"],"reqText":"Co-Req. MED755","elective":false,"displayName":"Química Inorgánica I"},{"term":1,"num":8,"code":"MED-755","name":"LAB. QUIM. INORGAN. I","cr":1,"ht":0,"hp":2,"prereqs":[],"coreqs":["MED-750"],"reqText":"Co-Req. MED750","elective":false,"displayName":"Lab. Quím. Inorgán. I"},{"term":1,"num":9,"code":"ORI-112","name":"ORIENTACION UNIVERSITARIA","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Orientación Universitaria"},{"term":1,"num":10,"code":"SOC-182","name":"REFLEXION FILOSOFICA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Reflexión Filosófica"},{"term":2,"num":1,"code":"ESP-189","name":"LENGUA ESPAÑOLA II","cr":4,"ht":4,"hp":0,"prereqs":["ESP-181"],"coreqs":[],"reqText":"ESP181","elective":false,"displayName":"Lengua Española II"},{"term":2,"num":2,"code":"IEL-100","name":"ELECTRICIDAD BASICA","cr":3,"ht":3,"hp":0,"prereqs":["MAT-160"],"coreqs":["IEL-105"],"reqText":"MAT160, Co-Req. IEL105","elective":false,"displayName":"Electricidad Básica"},{"term":2,"num":3,"code":"IEL-105","name":"TALLER ELECT. BASICA","cr":1,"ht":0,"hp":2,"prereqs":["MAT-160"],"coreqs":["IEL-100"],"reqText":"MAT160, Co-Req. IEL100","elective":false,"displayName":"Taller Eléct. Básica"},{"term":2,"num":4,"code":"INF-113","name":"TECNOLOGIA DE LA INFORMACION Y COMUNICACIONES","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Tecnología de la Información y Comunicaciones"},{"term":2,"num":5,"code":"INF-117","name":"ALGORITMOS COMPUTACIONALES","cr":4,"ht":2,"hp":4,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Algoritmos Computacionales"},{"term":2,"num":6,"code":"ING-105","name":"INGLES I","cr":0,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Inglés I"},{"term":2,"num":7,"code":"MAT-170","name":"CALCULO I","cr":4,"ht":4,"hp":0,"prereqs":["MAT-160"],"coreqs":[],"reqText":"MAT160","elective":false,"displayName":"Cálculo I"},{"term":2,"num":8,"code":"MAT-190","name":"FISICA I","cr":4,"ht":4,"hp":0,"prereqs":["MAT-160"],"coreqs":["MAT-191"],"reqText":"MAT160, Co-Req. MAT191","elective":false,"displayName":"Física I"},{"term":2,"num":9,"code":"MAT-191","name":"LAB. FISICA I","cr":1,"ht":0,"hp":2,"prereqs":["MAT-160"],"coreqs":["MAT-190"],"reqText":"MAT160, Co-Req. MAT190","elective":false,"displayName":"Lab. Física I"},{"term":3,"num":1,"code":"ESP-302","name":"REDACCION PROFESIONAL","cr":3,"ht":3,"hp":0,"prereqs":["ESP-189"],"coreqs":[],"reqText":"ESP189","elective":false,"displayName":"Redacción Profesional"},{"term":3,"num":2,"code":"IEL-200","name":"CIRCUITOS ELECT. I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-100","IEL-105"],"coreqs":["IEL-205"],"reqText":"IEL100,IEL105, Co-Req. IEL205","elective":false,"displayName":"Circuitos Eléct. I"},{"term":3,"num":3,"code":"IEL-205","name":"TALLER DE CIRCUITOS ELECTRICOS I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-100","IEL-105"],"coreqs":["IEL-200"],"reqText":"IEL100,IEL105, Co-Req. IEL200","elective":false,"displayName":"Taller de Circuitos Eléctricos I"},{"term":3,"num":4,"code":"ING-115","name":"INGLES II","cr":0,"ht":4,"hp":0,"prereqs":["ING-105"],"coreqs":[],"reqText":"ING105","elective":false,"displayName":"Inglés II"},{"term":3,"num":5,"code":"MAT-306","name":"PENSAMIENTO LOGICO","cr":3,"ht":3,"hp":0,"prereqs":["MAT-160","SOC-182"],"coreqs":[],"reqText":"MAT160,SOC182","elective":false,"displayName":"Pensamiento Lógico"},{"term":3,"num":6,"code":"MAT-340","name":"CALCULO II","cr":4,"ht":4,"hp":0,"prereqs":["MAT-170"],"coreqs":[],"reqText":"MAT170","elective":false,"displayName":"Cálculo II"},{"term":3,"num":7,"code":"MAT-500","name":"FISICA II","cr":4,"ht":4,"hp":0,"prereqs":["MAT-190","MAT-191"],"coreqs":["MAT-501"],"reqText":"MAT190,MAT191, Co-Req. MAT501","elective":false,"displayName":"Física II"},{"term":3,"num":8,"code":"MAT-501","name":"LAB. FISICA II","cr":1,"ht":0,"hp":2,"prereqs":["MAT-190","MAT-191"],"coreqs":["MAT-500"],"reqText":"MAT190,MAT191, Co-Req. MAT500","elective":false,"displayName":"Lab. Física II"},{"term":3,"num":9,"code":"SOC-114","name":"METODOLOGÍA DE LA INVESTIGACIÓN I","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Metodología de la Investigación I"},{"term":4,"num":1,"code":"IEL-300","name":"CIRCUITOS ELECT. II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-200","IEL-205","MAT-340"],"coreqs":["IEL-305"],"reqText":"IEL200,IEL205,MAT340, Co-Req. IEL305","elective":false,"displayName":"Circuitos Eléct. II"},{"term":4,"num":2,"code":"IEL-305","name":"TALLER CIR. ELECT. II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","MAT-340"],"coreqs":["IEL-300"],"reqText":"IEL200,IEL205,MAT340, Co-Req. IEL300","elective":false,"displayName":"Taller Circuitos Eléct. II"},{"term":4,"num":3,"code":"IET-310","name":"ELECTRONICA I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-200","IEL-205","MED-750","MED-755"],"coreqs":["IET-315"],"reqText":"IEL200,IEL205,MED750,MED755, Co-Req. IET315","elective":false,"displayName":"Electrónica I"},{"term":4,"num":4,"code":"IET-315","name":"TALLER ELECTRONICA I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","MED-750","MED-755"],"coreqs":["IET-310"],"reqText":"IEL200,IEL205,MED750,MED755, Co-Req. IET310","elective":false,"displayName":"Taller Electrónica I"},{"term":4,"num":5,"code":"IET-320","name":"CIRCUITOS LOGICOS","cr":3,"ht":3,"hp":0,"prereqs":["IEL-100","IEL-105"],"coreqs":["IET-325"],"reqText":"IEL100,IEL105, Co-Req. IET325","elective":false,"displayName":"Circuitos Lógicos"},{"term":4,"num":6,"code":"IET-325","name":"TALLER CIRCUITOS LOG.","cr":1,"ht":0,"hp":2,"prereqs":["IEL-100","IEL-105"],"coreqs":["IET-320"],"reqText":"IEL100,IEL105, Co-Req. IET320","elective":false,"displayName":"Taller Circuitos Lóg."},{"term":4,"num":7,"code":"ING-125","name":"INGLES III","cr":0,"ht":4,"hp":0,"prereqs":["ING-115"],"coreqs":[],"reqText":"ING115","elective":false,"displayName":"Inglés III"},{"term":4,"num":8,"code":"MAT-134","name":"FUNDAMENTOS DE ESTADISTICA","cr":2,"ht":1,"hp":2,"prereqs":["MAT-160"],"coreqs":[],"reqText":"MAT160","elective":false,"displayName":"Fundamentos de Estadística"},{"term":4,"num":9,"code":"MAT-350","name":"CALCULO III","cr":4,"ht":4,"hp":0,"prereqs":["MAT-340"],"coreqs":[],"reqText":"MAT340","elective":false,"displayName":"Cálculo III"},{"term":4,"num":10,"code":"SOC-118","name":"METODOLOGIA INVE. II","cr":3,"ht":3,"hp":0,"prereqs":["SOC-114"],"coreqs":[],"reqText":"SOC114","elective":false,"displayName":"Metodología Investigación II"},{"term":4,"num":11,"code":"SOC-172","name":"DEBATES DE HISTORIA DOMINICANA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Debates de Historia Dominicana"},{"term":5,"num":1,"code":"IEL-310","name":"MAQUINAS ELECT. I","cr":4,"ht":4,"hp":0,"prereqs":["IEL-300","IEL-305"],"coreqs":["IEL-315"],"reqText":"IEL300,IEL305, Co-Req. IEL315","elective":false,"displayName":"Máquinas Eléct. I"},{"term":5,"num":2,"code":"IEL-315","name":"TALLER MAQ. ELECT. I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-300","IEL-305"],"coreqs":["IEL-310"],"reqText":"IEL300,IEL305, Co-Req. IEL310","elective":false,"displayName":"Taller Máq. Eléct. I"},{"term":5,"num":3,"code":"IET-400","name":"CIRCUITOS DIGITALES I","cr":3,"ht":3,"hp":0,"prereqs":["IEL-200","IEL-205","IET-320","IET-325"],"coreqs":["IET-405"],"reqText":"IEL200,IEL205,IET320,IET325, Co-Req. IET405","elective":false,"displayName":"Circuitos Digitales I"},{"term":5,"num":4,"code":"IET-405","name":"TALLER CIRC. DIG. I","cr":1,"ht":0,"hp":2,"prereqs":["IEL-200","IEL-205","IET-320","IET-325"],"coreqs":["IET-400"],"reqText":"IEL200,IEL205,IET320,IET325, Co-Req. IET400","elective":false,"displayName":"Taller Circuitos Digitales I"},{"term":5,"num":5,"code":"IET-410","name":"ELECTRONICA II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-300","IEL-305","IET-310","IET-315"],"coreqs":["IET-415"],"reqText":"IEL300,IEL305,IET310,IET315, Co-Req. IET415","elective":false,"displayName":"Electrónica II"},{"term":5,"num":6,"code":"IET-415","name":"TALLER ELECTRONICA II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-300","IEL-305","IET-310","IET-315"],"coreqs":["IET-410"],"reqText":"IEL300,IEL305,IET310,IET315, Co-Req. IET410","elective":false,"displayName":"Taller Electrónica II"},{"term":5,"num":7,"code":"IID-420","name":"SEGURIDAD E HIGIENE INDUSTRIAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Seguridad e Higiene Industrial"},{"term":5,"num":8,"code":"ING-135","name":"INGLES IV","cr":0,"ht":4,"hp":0,"prereqs":["ING-125"],"coreqs":[],"reqText":"ING125","elective":false,"displayName":"Inglés IV"},{"term":5,"num":9,"code":"MAT-360","name":"CALCULO IV","cr":4,"ht":4,"hp":0,"prereqs":["MAT-350"],"coreqs":[],"reqText":"MAT350","elective":false,"displayName":"Cálculo IV"},{"term":5,"num":10,"code":"SOC-502","name":"CIUDADANIA Y GLOBALIZACION","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ciudadanía y Globalización"},{"term":6,"num":1,"code":"IEL-410","name":"MAQUINAS ELECT. II","cr":4,"ht":4,"hp":0,"prereqs":["IEL-310","IEL-315"],"coreqs":["IEL-415"],"reqText":"IEL310,IEL315, Co-Req. IEL415","elective":false,"displayName":"Máquinas Eléct. II"},{"term":6,"num":2,"code":"IEL-415","name":"T. MAQUINA ELECT. II","cr":1,"ht":0,"hp":2,"prereqs":["IEL-310","IEL-315"],"coreqs":["IEL-410"],"reqText":"IEL310,IEL315, Co-Req. IEL410","elective":false,"displayName":"Taller Máquina Eléct. II"},{"term":6,"num":3,"code":"IET-426","name":"TEORIA DE COMUNICACIONES I","cr":4,"ht":4,"hp":0,"prereqs":["IET-410","IET-415"],"coreqs":["IET-427"],"reqText":"IET410,IET415, Co-Req. IET427","elective":false,"displayName":"Teoría de Comunicaciones I"},{"term":6,"num":4,"code":"IET-427","name":"LAB. DE TEORIA DE COMUNICACIONES I","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415"],"coreqs":["IET-426"],"reqText":"IET410,IET415, Co-Req. IET426","elective":false,"displayName":"Lab. de Teoría de Comunicaciones I"},{"term":6,"num":5,"code":"IET-600","name":"CIRCUITOS DIGITALES II","cr":3,"ht":3,"hp":0,"prereqs":["IET-400","IET-405"],"coreqs":["IET-605"],"reqText":"IET400,IET405, Co-Req. IET605","elective":false,"displayName":"Circuitos Digitales II"},{"term":6,"num":6,"code":"IET-605","name":"TALLER CIRC. DIG. II","cr":1,"ht":0,"hp":2,"prereqs":["IET-400","IET-405"],"coreqs":["IET-600"],"reqText":"IET400,IET405, Co-Req. IET600","elective":false,"displayName":"Taller Circuitos Digitales II"},{"term":6,"num":7,"code":"IET-670","name":"CIRCUITOS LINEALES","cr":3,"ht":3,"hp":0,"prereqs":["IET-410","IET-415","MAT-350"],"coreqs":["IET-675"],"reqText":"IET410,IET415,MAT350, Co-Req. IET675","elective":false,"displayName":"Circuitos Lineales"},{"term":6,"num":8,"code":"IET-675","name":"TALLER DE CIRCUITOS LINEALES","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","MAT-350"],"coreqs":["IET-670"],"reqText":"IET410,IET415,MAT350, Co-Req. IET670","elective":false,"displayName":"Taller de Circuitos Lineales"},{"term":6,"num":9,"code":"ING-168","name":"INGLES PROFESIONAL","cr":0,"ht":4,"hp":0,"prereqs":["ING-135"],"coreqs":[],"reqText":"ING135","elective":false,"displayName":"Inglés Profesional"},{"term":6,"num":10,"code":"SOC-155","name":"MEDIO AMBIENTE Y SOSTENIBILIDAD","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Medio Ambiente y Sostenibilidad"},{"term":6,"num":11,"code":"SOC-160","name":"ETICA PROFESIONAL","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ética Profesional"},{"term":7,"num":1,"code":"IEL-520","name":"CONTROLES ELECTR. I-A","cr":2,"ht":2,"hp":0,"prereqs":["IEL-410","IEL-415","IET-320","IET-325"],"coreqs":["IEL-525"],"reqText":"IEL410,IEL415,IET320,IET325, Co-Req. IEL525","elective":false,"displayName":"Controles Eléctr. I-A"},{"term":7,"num":2,"code":"IEL-525","name":"TALLER CONTR. ELECTR. I-A","cr":2,"ht":0,"hp":3,"prereqs":["IEL-410","IEL-415","IET-320","IET-325"],"coreqs":["IEL-520"],"reqText":"IEL410,IEL415,IET320,IET325, Co-Req. IEL520","elective":false,"displayName":"Taller Controles Eléctr. I-A"},{"term":7,"num":3,"code":"IEL-810","name":"ANAL. CIRCUITOS ELECTR.","cr":3,"ht":3,"hp":0,"prereqs":["IEL-300","IEL-305","MAT-360"],"coreqs":[],"reqText":"IEL300,IEL305,MAT360","elective":false,"displayName":"Análisis Circuitos Eléctr."},{"term":7,"num":4,"code":"IET-546","name":"TEORIA DE COMUNICACIONES II","cr":4,"ht":4,"hp":0,"prereqs":["IET-410","IET-415","IET-426","IET-427"],"coreqs":["IET-547"],"reqText":"IET410,IET415,IET426,IET427, Co-Req. IET547","elective":false,"displayName":"Teoría de Comunicaciones II"},{"term":7,"num":5,"code":"IET-547","name":"LAB. DE TEORIA DE COMUNICACIONES II","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","IET-426","IET-427"],"coreqs":["IET-546"],"reqText":"IET410,IET415,IET426,IET427, Co-Req. IET546","elective":false,"displayName":"Lab. de Teoría de Comunicaciones II"},{"term":7,"num":6,"code":"IET-612","name":"PROYECTO INTEGRADOR","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":6,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 6, incluido.","elective":false,"displayName":"Proyecto Integrador"},{"term":7,"num":7,"code":"IET-702","name":"PROSPECTIVA DE TECNOLOGIA ELECTRONICA","cr":2,"ht":2,"hp":0,"prereqs":["IET-600","IET-605","INF-117"],"coreqs":[],"reqText":"IET600,IET605,INF117","elective":false,"displayName":"Prospectiva de Tecnología Electrónica"},{"term":7,"num":8,"code":"IET-720","name":"PROGRAMACION I","cr":3,"ht":3,"hp":0,"prereqs":["IET-600","IET-605","INF-117","MAT-350"],"coreqs":["IET-725"],"reqText":"IET600,IET605,INF117,MAT350, Co-Req. IET725","elective":false,"displayName":"Programación I"},{"term":7,"num":9,"code":"IET-725","name":"TALLER PROGRAMACION I","cr":1,"ht":0,"hp":2,"prereqs":["IET-600","IET-605","INF-117","MAT-350"],"coreqs":["IET-720"],"reqText":"IET600,IET605,INF117,MAT350, Co-Req. IET720","elective":false,"displayName":"Taller Programación I"},{"term":7,"num":10,"code":"SIC-766","name":"INTELIGENCIA EMOCIONAL","cr":2,"ht":1,"hp":2,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Inteligencia Emocional"},{"term":8,"num":1,"code":"ECO-525","name":"FINANZAS PERSONALES","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Finanzas Personales"},{"term":8,"num":2,"code":"IEL-910","name":"INSTRUMENTACION","cr":3,"ht":3,"hp":0,"prereqs":["IEL-410","IEL-415","MAT-360"],"coreqs":["IEL-915"],"reqText":"IEL410,IEL415,MAT360, Co-Req. IEL915","elective":false,"displayName":"Instrumentación"},{"term":8,"num":3,"code":"IEL-915","name":"TALLER INSTRUMENTACION","cr":1,"ht":0,"hp":2,"prereqs":["IEL-410","IEL-415","MAT-360"],"coreqs":["IEL-910"],"reqText":"IEL410,IEL415,MAT360, Co-Req. IEL910","elective":false,"displayName":"Taller Instrumentación"},{"term":8,"num":4,"code":"IET-741","name":"REDES DE TELECOMUNICACIONES","cr":3,"ht":3,"hp":0,"prereqs":["IET-546","IET-547","IET-720","IET-725"],"coreqs":["IET-746"],"reqText":"IET546,IET547,IET720,IET725, Co-Req. IET746","elective":false,"displayName":"Redes de Telecomunicaciones"},{"term":8,"num":5,"code":"IET-746","name":"LAB. REDES DE TELECOMUNICACIONES","cr":1,"ht":0,"hp":2,"prereqs":["IET-546","IET-547","IET-720","IET-725"],"coreqs":["IET-741"],"reqText":"IET546,IET547,IET720,IET725, Co-Req. IET741","elective":false,"displayName":"Lab. Redes de Telecomunicaciones"},{"term":8,"num":6,"code":"IET-806","name":"SISTEMAS EMBEBIDOS I","cr":3,"ht":3,"hp":0,"prereqs":["IET-720","IET-725"],"coreqs":["IET-807"],"reqText":"IET720,IET725, Co-Req. IET807","elective":false,"displayName":"Sistemas Embebidos I"},{"term":8,"num":7,"code":"IET-807","name":"LAB. SISTEMAS EMBEBIDOS I","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725"],"coreqs":["IET-806"],"reqText":"IET720,IET725, Co-Req. IET806","elective":false,"displayName":"Lab. Sistemas Embebidos I"},{"term":8,"num":8,"code":"IET-820","name":"PROGRAMACION II","cr":3,"ht":3,"hp":0,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-825"],"reqText":"IET720,IET725,MAT360, Co-Req. IET825","elective":false,"displayName":"Programación II"},{"term":8,"num":9,"code":"IET-825","name":"TALLER PROGRAMACION II","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-820"],"reqText":"IET720,IET725,MAT360, Co-Req. IET820","elective":false,"displayName":"Taller Programación II"},{"term":8,"num":10,"code":"IET-830","name":"BASE DE DATOS I","cr":2,"ht":2,"hp":0,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-832"],"reqText":"IET720,IET725,MAT360, Co-Req. IET832","elective":false,"displayName":"Base de Datos I"},{"term":8,"num":11,"code":"IET-832","name":"LAB. DE BASE DE DATOS I","cr":1,"ht":0,"hp":2,"prereqs":["IET-720","IET-725","MAT-360"],"coreqs":["IET-830"],"reqText":"IET720,IET725,MAT360, Co-Req. IET830","elective":false,"displayName":"Lab. de Base de Datos I"},{"term":8,"num":12,"code":"IID-900","name":"INGENIERIA ECONOMICA","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":false,"displayName":"Ingeniería Económica"},{"term":9,"num":1,"code":"IEL-900","name":"CONTR. SIST. AUTOMATICOS","cr":3,"ht":3,"hp":0,"prereqs":["IEL-910","IEL-915"],"coreqs":["IEL-905"],"reqText":"IEL910,IEL915, Co-Req. IEL905","elective":false,"displayName":"Controles Sist. Automáticos"},{"term":9,"num":2,"code":"IEL-905","name":"TALLER DE CONTROLES DE SISTEMAS AUTOMATICOS","cr":1,"ht":0,"hp":2,"prereqs":["IEL-910","IEL-915"],"coreqs":["IEL-900"],"reqText":"IEL910,IEL915, Co-Req. IEL900","elective":false,"displayName":"Taller de Controles de Sistemas Automáticos"},{"term":9,"num":3,"code":"IET-700","name":"ELECTR. DE POTENCIA I","cr":3,"ht":3,"hp":0,"prereqs":["IET-410","IET-415","IET-806","IET-807"],"coreqs":["IET-705"],"reqText":"IET410,IET415,IET806,IET807, Co-Req. IET705","elective":false,"displayName":"Eléctr. de Potencia I"},{"term":9,"num":4,"code":"IET-705","name":"TALLER ELEC. POTENC. I","cr":1,"ht":0,"hp":2,"prereqs":["IET-410","IET-415","IET-806","IET-807"],"coreqs":["IET-700"],"reqText":"IET410,IET415,IET806,IET807, Co-Req. IET700","elective":false,"displayName":"Taller Eléc. Potencia I"},{"term":9,"num":5,"code":"IET-906","name":"SISTEMAS EMBEBIDOS II","cr":4,"ht":4,"hp":0,"prereqs":["IET-806","IET-807"],"coreqs":["IET-907"],"reqText":"IET806,IET807, Co-Req. IET907","elective":false,"displayName":"Sistemas Embebidos II"},{"term":9,"num":6,"code":"IET-907","name":"LAB. DE SISTEMAS EMBEBIDOS II","cr":1,"ht":0,"hp":2,"prereqs":["IET-806","IET-807"],"coreqs":["IET-906"],"reqText":"IET806,IET807, Co-Req. IET906","elective":false,"displayName":"Lab. de Sistemas Embebidos II"},{"term":9,"num":7,"code":"IET-908","name":"SEÑALES Y SISTEMAS","cr":4,"ht":3,"hp":2,"prereqs":["IET-546","IET-547","MAT-360"],"coreqs":[],"reqText":"IET546,IET547,MAT360","elective":false,"displayName":"Señales y Sistemas"},{"term":9,"num":8,"code":"IID-025","name":"DISEÑO Y EVALUACIÓN DE PROYECTOS","cr":3,"ht":3,"hp":0,"prereqs":["IID-900"],"coreqs":[],"reqText":"IID900","elective":false,"displayName":"Diseño y Evaluación de Proyectos"},{"term":10,"num":1,"code":"ADM-900","name":"FORMACION DE EMPRENDEDORES","cr":3,"ht":2,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":9,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 9, incluido.","elective":false,"displayName":"Formación de Emprendedores"},{"term":10,"num":2,"code":"IET-810","name":"ELECTRONICA DE POTENCIA II","cr":3,"ht":3,"hp":0,"prereqs":["IET-670","IET-675","IET-700","IET-705","IET-906","IET-907"],"coreqs":["IET-815"],"reqText":"IET670,IET675,IET700,IET705,IET906,IET907, Co-Req. IET815","elective":false,"displayName":"Electrónica de Potencia II"},{"term":10,"num":3,"code":"IET-815","name":"TALLER ELEC. POT. II","cr":1,"ht":0,"hp":2,"prereqs":["IET-670","IET-675","IET-700","IET-705","IET-906","IET-907"],"coreqs":["IET-810"],"reqText":"IET670,IET675,IET700,IET705,IET906,IET907, Co-Req. IET810","elective":false,"displayName":"Taller Eléc. Potencia II"},{"term":10,"num":4,"code":"IET-912","name":"SISTEMAS DIGITALES AVANZADOS","cr":3,"ht":3,"hp":0,"prereqs":["IET-906","IET-907"],"coreqs":["IET-914"],"reqText":"IET906,IET907, Co-Req. IET914","elective":false,"displayName":"Sistemas Digitales Avanzados"},{"term":10,"num":5,"code":"IET-914","name":"LAB. SISTEMAS DIGITALES AVANZADOS","cr":1,"ht":0,"hp":2,"prereqs":["IET-906","IET-907"],"coreqs":["IET-912"],"reqText":"IET906,IET907, Co-Req. IET912","elective":false,"displayName":"Lab. Sistemas Digitales Avanzados"},{"term":10,"num":6,"code":"IET-918","name":"DISEÑO ELECTRONICO","cr":4,"ht":3,"hp":2,"prereqs":[],"coreqs":[],"requiresUpToTerm":9,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 9, incluido.","elective":false,"displayName":"Diseño Electrónico"},{"term":10,"num":7,"code":"IET-960","name":"INSTR. ELECTRONICA","cr":3,"ht":3,"hp":0,"prereqs":["IEL-910","IEL-915","IET-700","IET-705"],"coreqs":["IET-965"],"reqText":"IEL910,IEL915,IET700,IET705, Co-Req. IET965","elective":false,"displayName":"Instrumentación Electrónica"},{"term":10,"num":8,"code":"IET-965","name":"TALLER INSTR. ELECTR.","cr":1,"ht":0,"hp":2,"prereqs":["IEL-910","IEL-915","IET-700","IET-705"],"coreqs":["IET-960"],"reqText":"IEL910,IEL915,IET700,IET705, Co-Req. IET960","elective":false,"displayName":"Taller Instrumentación Eléctr."},{"term":11,"num":1,"code":"DPG-010","name":"ANTEPROYECTO DE GRADO","cr":4,"ht":4,"hp":0,"prereqs":["ADM-900"],"coreqs":[],"reqText":"ADM900","elective":false,"displayName":"Anteproyecto de Grado"},{"term":11,"num":2,"code":"IET-922","name":"AUTOMATIZACION DE SISTEMAS INDUSTRIALES Y TECNOLOGICOS","cr":4,"ht":3,"hp":2,"prereqs":["IEL-900","IEL-910","IEL-915"],"coreqs":[],"reqText":"IEL900,IEL910,IEL915","elective":false,"displayName":"Automatización de Sistemas Industriales y Tecnológicos"},{"term":11,"num":3,"code":"IET-924","name":"DESARROLLO DE PROYECTOS ELECTRONICOS","cr":4,"ht":3,"hp":2,"prereqs":["IET-918"],"coreqs":[],"reqText":"IET918","elective":false,"displayName":"Desarrollo de Proyectos Electrónicos"},{"term":11,"num":4,"code":"IET-930","name":"INSTRUM. BIOMEDICA","cr":3,"ht":3,"hp":0,"prereqs":["IET-960","IET-965"],"coreqs":["IET-935"],"reqText":"IET960,IET965, Co-Req. IET935","elective":false,"displayName":"Instrumentación Biomédica"},{"term":11,"num":5,"code":"IET-935","name":"LAB. INSTRUMENTACION BIOMEDICA","cr":1,"ht":0,"hp":2,"prereqs":["IET-960","IET-965"],"coreqs":["IET-930"],"reqText":"IET960,IET965, Co-Req. IET930","elective":false,"displayName":"Lab. Instrumentación Biomédica"},{"term":12,"num":1,"code":"DPG-020","name":"PROYECTO DE GRADO","cr":6,"ht":6,"hp":0,"prereqs":[],"coreqs":[],"requiresUpToTerm":11,"reqText":"Aprobar todas las asignaturas hasta el cuatrimestre 11, incluido.","elective":false,"displayName":"Proyecto de Grado"}],"electives":[{"term":0,"num":1,"code":"ADM800","name":"GERENCIA ADMINISTRATIVA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Gerencia Administrativa"},{"term":0,"num":2,"code":"DER676","name":"DERECHO LABORAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Derecho Laboral"},{"term":0,"num":3,"code":"ECO530","name":"ECONOMIA SOLIDARIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Economía Solidaria"},{"term":0,"num":4,"code":"IEL620","name":"CONTR. ELECTRICOS II-A","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":["IEL625"],"reqText":"Co-Req. IEL625","elective":true,"displayName":"Controles Eléctricos II-A"},{"term":0,"num":5,"code":"IEL625","name":"TALLER CONTR. ELECT. II-A","cr":2,"ht":0,"hp":3,"prereqs":[],"coreqs":["IEL620"],"reqText":"Co-Req. IEL620","elective":true,"displayName":"Taller Controles Eléct. II-A"},{"term":0,"num":6,"code":"IID240","name":"NEUMATICA I","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":["IID241"],"reqText":"Co-Req. IID241","elective":true,"displayName":"Neumática I"},{"term":0,"num":7,"code":"IID241","name":"LAB. NEUMATICA I","cr":1,"ht":0,"hp":2,"prereqs":[],"coreqs":["IID240"],"reqText":"Co-Req. IID240","elective":true,"displayName":"Lab. Neumática I"},{"term":0,"num":8,"code":"IMC260","name":"MECANICA VECTORIAL","cr":4,"ht":4,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Mecánica Vectorial"},{"term":0,"num":9,"code":"MAT560","name":"PROGRAMACION LINEAL","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Programación Lineal"},{"term":0,"num":10,"code":"SIC994","name":"MANEJO DE CRISIS","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Manejo de Crisis"},{"term":0,"num":11,"code":"SIC996","name":"LIDERAZGO Y TRABAJO EN EQUIPO","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Liderazgo y Trabajo en Equipo"},{"term":0,"num":12,"code":"SOC100","name":"SOCIOLOGIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Sociología"},{"term":0,"num":13,"code":"SOC280","name":"ANTROPOLOGIA","cr":3,"ht":3,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Antropología"},{"term":0,"num":14,"code":"SOC480","name":"ETIQUETA Y PROTOCOLO","cr":2,"ht":2,"hp":0,"prereqs":[],"coreqs":[],"reqText":"","elective":true,"displayName":"Etiqueta y Protocolo"}]};
+    const DEFAULT_CLOUD_URL = "";
+
     const ALL_COURSES = [...PENSUM.courses, ...PENSUM.electives];
     const COURSE_MAP = Object.fromEntries(ALL_COURSES.map(c => [c.code, c]));
     const UNLOCKS_MAP = {};
@@ -1173,14 +1200,14 @@
       ringMode: "courses",
       linkCoreq: false,
       theme: "light",
-      onboardingDismissed: false,
-      cloudUrl: "",
+      cloudUrl: DEFAULT_CLOUD_URL,
       updatedAt: null
     };
 
     let ui = {
-      view: "pensum",
-      selectedTerm: 1, // 1..12, 'all', or 'electives'
+      view: "pensum",          // pensum | approvedList | remainingList | projection
+      selectedTerm: 1,         // 1..12 | 'electives' | 'all'
+      remFilter: "all",        // all | available | inprogress | locked
       search: "",
       detailCode: null
     };
@@ -1189,10 +1216,11 @@
 
     function init() {
       loadLocalState();
-      const loadedFromHash = loadStateFromUrlHash();
+      if (!state.cloudUrl && DEFAULT_CLOUD_URL) state.cloudUrl = DEFAULT_CLOUD_URL;
+      const fromHash = loadStateFromUrlHash();
       applyTheme();
       renderAll();
-      if (loadedFromHash) showToast("Progreso cargado desde el enlace");
+      if (fromHash) showToast("Progreso cargado desde el enlace");
 
       if (IS_GAS) {
         setSyncUI("busy", "Cargando...");
@@ -1221,18 +1249,15 @@
       if (!IS_GAS) {
         try {
           const hash = encodeStateHash();
-          if (Object.keys(state.statuses).length > 0) {
-            history.replaceState(null, "", "#" + hash);
-          } else {
-            history.replaceState(null, "", window.location.pathname + window.location.search);
-          }
+          if (Object.keys(state.statuses).length > 0) history.replaceState(null, "", "#" + hash);
+          else history.replaceState(null, "", window.location.pathname + window.location.search);
         } catch (e) {}
       }
       if (!triggerCloud) return;
       if (IS_GAS || state.cloudUrl) {
         clearTimeout(saveTimer);
         setSyncUI("busy", "Guardando...");
-        saveTimer = setTimeout(() => syncToCloud(false), 650);
+        saveTimer = setTimeout(() => syncToCloud(false), 600);
       }
     }
 
@@ -1287,10 +1312,10 @@
       try { history.replaceState(null, "", "#" + hash); } catch (e) {}
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url)
-          .then(() => showToast("Enlace copiado con tu avance actual"))
-          .catch(() => prompt("Copia tu enlace:", url));
+          .then(() => showToast("Enlace copiado con el estado actual"))
+          .catch(() => prompt("Copia este enlace:", url));
       } else {
-        prompt("Copia tu enlace:", url);
+        prompt("Copia este enlace:", url);
       }
     }
 
@@ -1306,28 +1331,18 @@
       };
       if (IS_GAS) {
         google.script.run
-          .withSuccessHandler(() => {
-            setSyncUI("ok", "Guardado");
-            if (manual) showToast("Guardado en Google Drive");
-          })
-          .withFailureHandler(() => {
-            setSyncUI("idle", "Error");
-            if (manual) showToast("No se pudo guardar en Google");
-          })
+          .withSuccessHandler(() => { setSyncUI("ok", "Guardado"); if (manual) showToast("Guardado en Google Drive"); })
+          .withFailureHandler(() => { setSyncUI("idle", "Error"); if (manual) showToast("Error al guardar"); })
           .saveState(payload);
         return;
       }
       if (state.cloudUrl) {
         fetch(state.cloudUrl, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         })
-          .then(() => {
-            setSyncUI("ok", "Google OK");
-            if (manual) showToast("Sincronizado con Google Sheets");
-          })
+          .then(() => { setSyncUI("ok", "En la nube"); if (manual) showToast("Guardado en Google Drive"); })
           .catch(() => setSyncUI("idle", "Google"));
       }
     }
@@ -1345,15 +1360,14 @@
               renderAll();
             }
             setSyncUI("ok", "Guardado");
-            if (manual) showToast("Actualizado desde Google Drive");
+            if (manual) showToast("Sincronizado con Google Drive");
           })
           .withFailureHandler(() => setSyncUI("idle", "Error"))
           .getState();
         return;
       }
       if (state.cloudUrl) {
-        const sep = state.cloudUrl.includes("?") ? "&" : "?";
-        fetch(state.cloudUrl + sep + "action=getState")
+        fetch(state.cloudUrl)
           .then(r => r.json())
           .then(res => {
             if (res && res.statuses) {
@@ -1364,13 +1378,13 @@
               persistState(false);
               renderAll();
             }
-            setSyncUI("ok", "Google OK");
+            setSyncUI("ok", "En la nube");
           })
           .catch(() => setSyncUI("idle", "Google"));
       }
     }
 
-    /* Core Logic */
+    /* Core Prerequisite & Forecast Engine */
     function getStatus(code) { return state.statuses[code] || "pending"; }
 
     function isPrereqSatisfied(code, includeProg = false) {
@@ -1458,7 +1472,6 @@
         termsLeft,
         paceTerms,
         critTerms: crit.minTerms,
-        constrained: crit.minTerms > paceTerms,
         chain: crit.chain,
         endLabel: `${TERM_END_MONTHS[endTermIdx]} ${endYear}`,
         endRange: `${TERM_RANGES[endTermIdx]} ${endYear}`,
@@ -1466,11 +1479,22 @@
       };
     }
 
+    /* Reusable 3-State Segmented Switch: Pendiente | Cursando | Aprobada */
+    function renderStateSeg(code) {
+      const st = getStatus(code);
+      return `
+        <div class="state-seg" onclick="event.stopPropagation()">
+          <button class="${st === "pending" ? "active-pending" : ""}" onclick="setCourseStatus('${code}','pending')">Pendiente</button>
+          <button class="${st === "inprogress" ? "active-inprogress" : ""}" onclick="setCourseStatus('${code}','inprogress')">Cursando</button>
+          <button class="${st === "approved" ? "active-approved" : ""}" onclick="setCourseStatus('${code}','approved')">Aprobada</button>
+        </div>
+      `;
+    }
+
     /* Renderers */
     function renderAll() {
       renderHero();
-      renderGoalStrip();
-      renderTermNav();
+      renderTermStrip();
       renderMain();
     }
 
@@ -1478,208 +1502,210 @@
       const oblig = PENSUM.courses;
       const totalC = oblig.length;
       const totalCR = oblig.reduce((s, c) => s + c.cr, 0);
-      let appr = 0, apprCR = 0, inProg = 0, inProgCR = 0, avail = 0;
+      let appr = 0, apprCR = 0, inProg = 0, inProgCR = 0;
 
       oblig.forEach(c => {
         const st = getStatus(c.code);
         if (st === "approved") { appr++; apprCR += c.cr; }
         else if (st === "inprogress") { inProg++; inProgCR += c.cr; }
-        else if (isAvailable(c)) { avail++; }
       });
 
       const pctC = (appr / totalC) * 100;
       const pctCR = (apprCR / totalCR) * 100;
       const inProgPctC = ((appr + inProg) / totalC) * 100;
       const inProgPctCR = ((apprCR + inProgCR) / totalCR) * 100;
+      const byC = state.ringMode === "courses";
 
-      const byCourses = state.ringMode === "courses";
-      document.getElementById("modeCoursesBtn").classList.toggle("active", byCourses);
-      document.getElementById("modeCreditsBtn").classList.toggle("active", !byCourses);
-
-      document.getElementById("heroPct").textContent = (byCourses ? pctC : pctCR).toFixed(1) + "%";
-      document.getElementById("heroCaption").innerHTML = byCourses
+      document.getElementById("modeCoursesBtn").classList.toggle("active", byC);
+      document.getElementById("modeCreditsBtn").classList.toggle("active", !byC);
+      document.getElementById("heroPct").textContent = (byC ? pctC : pctCR).toFixed(1) + "%";
+      document.getElementById("heroDesc").innerHTML = byC
         ? `<strong>${appr}</strong> de ${totalC} materias aprobadas`
         : `<strong>${apprCR}</strong> de ${totalCR} créditos aprobados`;
 
-      document.getElementById("barApproved").style.width = (byCourses ? pctC : pctCR).toFixed(2) + "%";
-      document.getElementById("barInProg").style.width = (byCourses ? inProgPctC : inProgPctCR).toFixed(2) + "%";
+      document.getElementById("barApproved").style.width = (byC ? pctC : pctCR).toFixed(2) + "%";
+      document.getElementById("barInProg").style.width = (byC ? inProgPctC : inProgPctCR).toFixed(2) + "%";
 
-      document.getElementById("mApproved").textContent = appr;
-      document.getElementById("mApprovedSub").textContent = inProg > 0 ? `+ ${inProg} cursando ahora` : `de ${totalC} obligatorias`;
-      document.getElementById("mRemaining").textContent = totalC - appr;
-      document.getElementById("mRemainingSub").textContent = `${totalCR - apprCR} créditos pendientes`;
-      document.getElementById("mCredits").textContent = apprCR;
-      document.getElementById("mCreditsSub").textContent = `de ${totalCR} (${pctCR.toFixed(1)}%)`;
+      const gp = document.getElementById("goalPill");
+      if (appr >= 33) {
+        gp.classList.add("reached");
+        gp.textContent = appr === 33 ? "✓ 33 / 33 marcadas" : `✓ ${appr} aprobadas`;
+      } else {
+        gp.classList.remove("reached");
+        gp.textContent = `Registro inicial: ${appr} / 33 aprobadas`;
+      }
+
+      document.getElementById("sApproved").textContent = appr;
+      document.getElementById("sApprovedSub").textContent = inProg ? `+ ${inProg} cursando` : `de ${totalC} obligatorias`;
+      document.getElementById("sRemaining").textContent = totalC - appr;
+      document.getElementById("sRemainingSub").textContent = `${totalCR - apprCR} créditos restantes`;
+      document.getElementById("sCredits").textContent = apprCR;
+      document.getElementById("sCreditsSub").textContent = `de ${totalCR} (${pctCR.toFixed(1)}%)`;
 
       const fc = computeForecast();
-      document.getElementById("mGradDate").textContent = fc.endLabel;
-      document.getElementById("mGradSub").textContent = fc.shortDur;
+      document.getElementById("sGradDate").textContent = fc.endLabel;
+      document.getElementById("sGradSub").textContent = fc.shortDur;
       document.getElementById("paceMini").textContent = `${state.pace}/cuatr.`;
-      document.getElementById("tabAvailCount").textContent = avail;
+
+      const elecAppr = PENSUM.electives.filter(c => getStatus(c.code) === "approved").length;
+      document.getElementById("tabApprCnt").textContent = appr + elecAppr;
+      document.getElementById("tabRemCnt").textContent = totalC - appr;
     }
 
-    function renderGoalStrip() {
-      const strip = document.getElementById("goalStrip");
-      const appr = PENSUM.courses.filter(c => getStatus(c.code) === "approved").length;
-      if (state.onboardingDismissed || appr > 33) {
-        strip.style.display = "none";
-        return;
-      }
-      strip.style.display = "flex";
-      document.getElementById("goalPill").textContent = `${appr} / 33`;
-      if (appr === 33) {
-        strip.classList.add("done");
-        document.getElementById("goalText").innerHTML = `<strong>¡Listo!</strong> Ya marcaste las 33 materias aprobadas (${(33/104*100).toFixed(1)}% de la carrera).`;
-      } else {
-        strip.classList.remove("done");
-        const left = 33 - appr;
-        document.getElementById("goalText").innerHTML = appr === 0
-          ? `Toca <strong>✓ Aprobar</strong> en cada materia que NGV pasó, o usa <strong>Marcar cuatrimestre</strong> para ir más rápido.`
-          : `Faltan <strong>${left} ${left === 1 ? "materia" : "materias"}</strong> por marcar para completar las 33 aprobadas.`;
-      }
-    }
-
-    function renderTermNav() {
-      const nav = document.getElementById("termNav");
+    function renderTermStrip() {
+      const strip = document.getElementById("termStrip");
       const show = ui.view === "pensum" && !ui.search.trim();
-      nav.style.display = show ? "flex" : "none";
+      strip.style.display = show ? "flex" : "none";
       if (!show) return;
 
-      const pills = PENSUM.terms.map(t => {
+      const items = PENSUM.terms.map(t => {
         const tc = PENSUM.courses.filter(c => c.term === t.id);
         const done = tc.filter(c => getStatus(c.code) === "approved").length;
-        const isDone = done === tc.length;
-        const active = ui.selectedTerm === t.id;
+        const complete = done === tc.length;
         return `
-          <button class="term-chip ${active ? "active" : ""} ${isDone ? "completed" : ""}" onclick="selectTerm(${t.id})">
-            ${isDone ? '<span class="check-dot"></span>' : ""}
+          <button class="tchip ${ui.selectedTerm === t.id ? "active" : ""} ${complete ? "complete" : ""}" onclick="selectTerm(${t.id})">
             <span>C${t.id}</span>
-            <span class="mini-frac num">${done}/${tc.length}</span>
+            <span class="frac num">${done}/${tc.length}</span>
           </button>
         `;
       });
 
       const elecDone = PENSUM.electives.filter(c => getStatus(c.code) === "approved").length;
-      pills.push(`
-        <button class="term-chip ${ui.selectedTerm === "electives" ? "active" : ""}" onclick="selectTerm('electives')">
+      items.push(`
+        <button class="tchip ${ui.selectedTerm === "electives" ? "active" : ""}" onclick="selectTerm('electives')">
           <span>Electivas</span>
-          <span class="mini-frac num">${elecDone}/${PENSUM.electives.length}</span>
+          <span class="frac num">${elecDone}/${PENSUM.electives.length}</span>
         </button>
       `);
-      pills.push(`
-        <button class="term-chip ${ui.selectedTerm === "all" ? "active" : ""}" onclick="selectTerm('all')">
-          <span>Ver todos (12)</span>
+      items.push(`
+        <button class="tchip ${ui.selectedTerm === "all" ? "active" : ""}" onclick="selectTerm('all')">
+          <span>Todos (12)</span>
         </button>
       `);
-      nav.innerHTML = pills.join("");
+      strip.innerHTML = items.join("");
     }
 
     function renderCourseCard(c, showTerm = false) {
       const st = getStatus(c.code);
       const missing = st === "pending" ? getMissingPrereqs(c, false) : [];
       const avail = st === "pending" && missing.length === 0;
-      const locked = st === "pending" && missing.length > 0;
 
       let hint = "";
-      let hintCls = "cc-hint";
+      let ok = false;
       if (st === "approved") {
-        hint = state.notes[c.code] ? state.notes[c.code] : "Aprobada";
-        hintCls = "cc-hint ready";
+        hint = state.notes[c.code] ? state.notes[c.code] : "Materia aprobada";
+        ok = true;
       } else if (st === "inprogress") {
-        hint = "Cursando actualmente";
+        hint = "Cursando este período";
       } else if (avail) {
         hint = c.coreqs.length ? `Disponible · Co-req ${c.coreqs.join(", ")}` : "Disponible para tomar";
-        hintCls = "cc-hint ready";
+        ok = true;
       } else {
         hint = `Requiere: ${missing.slice(0, 2).join(", ")}${missing.length > 2 ? ` +${missing.length - 2}` : ""}`;
       }
 
-      const cls = [
-        "course-card",
-        st === "approved" ? "approved" : "",
-        st === "inprogress" ? "inprogress" : "",
-        locked ? "locked" : ""
-      ].join(" ");
-
       return `
-        <article class="${cls}" onclick="toggleApproved('${c.code}')">
-          <div class="cc-top">
-            <div class="cc-code-wrap">
-              <span class="cc-code">${c.code}</span>
-              <span class="cc-credits num">${c.cr} cr</span>
-              ${showTerm && c.term > 0 ? `<span class="cc-credits num">C${c.term}</span>` : ""}
+        <article class="ccard ${st === "approved" ? "is-approved" : st === "inprogress" ? "is-inprogress" : ""}">
+          <div class="ccard-top">
+            <div class="ccard-meta">
+              <span class="code-tag">${c.code}</span>
+              <span class="cr-tag num">${c.cr} cr · ${c.ht}T/${c.hp}P</span>
+              ${showTerm && c.term > 0 ? `<span class="cr-tag num">· C${c.term}</span>` : ""}
             </div>
-            <button class="cc-info-btn" onclick="event.stopPropagation(); openDetail('${c.code}')" title="Ver detalles y prerrequisitos">
+            <button class="info-icon-btn" onclick="openDetail('${c.code}')" title="Ver prerrequisitos y notas">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             </button>
           </div>
-
-          <h3 class="cc-title">${c.displayName}</h3>
-
-          <div class="cc-bottom">
-            <span class="${hintCls}" title="${hint}">${hint}</span>
-            <div class="cc-actions" onclick="event.stopPropagation()">
-              <button class="act-btn-sec ${st === "inprogress" ? "is-inprog" : ""}" onclick="toggleInProgress('${c.code}')">
-                ${st === "inprogress" ? "Cursando" : "Cursar"}
-              </button>
-              <button class="act-btn ${st === "approved" ? "is-approved" : ""}" onclick="toggleApproved('${c.code}')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>${st === "approved" ? "Aprobada" : "Aprobar"}</span>
-              </button>
-            </div>
+          <h3 class="ccard-title">${c.displayName}</h3>
+          <div class="ccard-foot">
+            <span class="req-hint ${ok ? "ok" : ""}" title="${hint}">${hint}</span>
+            ${renderStateSeg(c.code)}
           </div>
         </article>
       `;
     }
 
-    function renderTermBlock(termObj) {
-      const tc = PENSUM.courses.filter(c => c.term === termObj.id);
+    function renderTermBlock(t) {
+      const tc = PENSUM.courses.filter(c => c.term === t.id);
       const done = tc.filter(c => getStatus(c.code) === "approved").length;
       const doneCR = tc.filter(c => getStatus(c.code) === "approved").reduce((s, c) => s + c.cr, 0);
       const allDone = done === tc.length;
 
       return `
-        <section class="term-section">
-          <div class="term-head">
+        <section class="term-block">
+          <div class="term-header">
             <div>
-              <h2>${termObj.name}</h2>
-              <div class="term-head-sub num">${done} de ${tc.length} aprobadas · ${doneCR} / ${termObj.totals.cr} créditos</div>
+              <h2>${t.name}</h2>
+              <div class="term-header-sub num">${done} de ${tc.length} aprobadas · ${doneCR} / ${t.totals.cr} créditos</div>
             </div>
-            <button class="btn btn-sm ${allDone ? "" : "btn-green"}" onclick="toggleTermAll(${termObj.id})">
-              ${allDone ? "Desmarcar cuatrimestre" : `✓ Marcar las ${tc.length} como aprobadas`}
+            <button class="btn btn-sm ${allDone ? "" : "btn-emerald"}" onclick="toggleTermAll(${t.id})">
+              ${allDone ? "Pasar cuatrimestre a Pendiente" : `Marcar todas como Aprobada (${tc.length})`}
             </button>
           </div>
-          <div class="courses-grid">
+          <div class="cards-grid">
             ${tc.map(c => renderCourseCard(c, false)).join("")}
           </div>
         </section>
       `;
     }
 
+    /* Dedicated List Row Renderer (for Aprobadas & Faltan views) */
+    function renderListRow(c, index) {
+      const st = getStatus(c.code);
+      const missing = st === "pending" ? getMissingPrereqs(c, false) : [];
+      const avail = st === "pending" && missing.length === 0;
+      const termLabel = c.elective ? "Electiva" : `Cuatrimestre ${c.term}`;
+
+      let subText = "";
+      let subReady = false;
+      if (st === "approved") {
+        subText = state.notes[c.code] || "Aprobada";
+        subReady = true;
+      } else if (st === "inprogress") {
+        subText = "Cursando actualmente";
+      } else if (avail) {
+        subText = c.coreqs.length ? `Disponible · Co-req ${c.coreqs.join(", ")}` : "Disponible para tomar";
+        subReady = true;
+      } else {
+        subText = `Bloqueada · Requiere: ${missing.join(", ")}`;
+      }
+
+      return `
+        <div class="list-row">
+          <span class="list-num num">${index + 1}</span>
+          <div><span class="code-tag">${c.code}</span></div>
+          <div class="list-name-wrap">
+            <div class="list-name" onclick="openDetail('${c.code}')">${c.displayName}</div>
+            <div class="list-sub ${subReady ? "ready" : ""}">${subText}</div>
+          </div>
+          <span class="list-term">${termLabel}</span>
+          <span class="list-cr num">${c.cr} cr</span>
+          <div style="display:flex;justify-content:flex-end;">
+            ${renderStateSeg(c.code)}
+          </div>
+        </div>
+      `;
+    }
+
     function renderMain() {
       const el = document.getElementById("mainContent");
-      document.querySelectorAll(".main-tab").forEach(b => b.classList.toggle("active", b.dataset.view === ui.view));
-
+      document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("active", b.dataset.view === ui.view));
       const q = ui.search.trim().toLowerCase();
+      const matchSearch = c => !q || `${c.code} ${c.name} ${c.displayName}`.toLowerCase().includes(q);
 
       if (ui.view === "pensum") {
         if (q) {
-          const matches = ALL_COURSES.filter(c =>
-            `${c.code} ${c.name} ${c.displayName}`.toLowerCase().includes(q)
-          );
-          if (!matches.length) {
-            el.innerHTML = `<div class="empty"><h3>Sin resultados</h3><p>No encontramos ninguna materia con «${ui.search}».</p></div>`;
+          const hits = ALL_COURSES.filter(matchSearch);
+          if (!hits.length) {
+            el.innerHTML = `<div class="empty"><h3>Sin resultados</h3><p>No hay materias que coincidan con «${ui.search}».</p></div>`;
             return;
           }
           el.innerHTML = `
-            <div class="term-head">
-              <div><h2>Resultados de búsqueda</h2><div class="term-head-sub num">${matches.length} materias encontradas</div></div>
-            </div>
-            <div class="courses-grid">${matches.map(c => renderCourseCard(c, true)).join("")}</div>
+            <div class="term-header"><div><h2>Resultados</h2><div class="term-header-sub num">${hits.length} materias</div></div></div>
+            <div class="cards-grid">${hits.map(c => renderCourseCard(c, true)).join("")}</div>
           `;
           return;
         }
-
         if (ui.selectedTerm === "all") {
           el.innerHTML = PENSUM.terms.map(renderTermBlock).join("");
           return;
@@ -1687,98 +1713,135 @@
         if (ui.selectedTerm === "electives") {
           const done = PENSUM.electives.filter(c => getStatus(c.code) === "approved").length;
           el.innerHTML = `
-            <section class="term-section">
-              <div class="term-head">
-                <div>
-                  <h2>Asignaturas Electivas</h2>
-                  <div class="term-head-sub num">${done} aprobadas de ${PENSUM.electives.length} disponibles (aparte de las 104 obligatorias)</div>
-                </div>
+            <section class="term-block">
+              <div class="term-header">
+                <div><h2>Asignaturas Electivas</h2><div class="term-header-sub num">${done} de ${PENSUM.electives.length} aprobadas (aparte de las 104 obligatorias)</div></div>
               </div>
-              <div class="courses-grid">${PENSUM.electives.map(c => renderCourseCard(c, false)).join("")}</div>
+              <div class="cards-grid">${PENSUM.electives.map(c => renderCourseCard(c, false)).join("")}</div>
             </section>
           `;
           return;
         }
-        const termObj = PENSUM.terms.find(t => t.id === ui.selectedTerm) || PENSUM.terms[0];
-        el.innerHTML = renderTermBlock(termObj);
+        const t = PENSUM.terms.find(x => x.id === ui.selectedTerm) || PENSUM.terms[0];
+        el.innerHTML = renderTermBlock(t);
         return;
       }
 
-      if (ui.view === "available") {
-        const list = PENSUM.courses.filter(c => {
-          if (!isAvailable(c)) return false;
-          if (!q) return true;
-          return `${c.code} ${c.name} ${c.displayName}`.toLowerCase().includes(q);
-        });
-        if (!list.length) {
-          el.innerHTML = `<div class="empty"><h3>No hay materias pendientes disponibles</h3><p>Todas las materias desbloqueadas ya están aprobadas o en curso.</p></div>`;
-          return;
-        }
+      if (ui.view === "approvedList") {
+        const list = ALL_COURSES.filter(c => getStatus(c.code) === "approved" && matchSearch(c));
         const cr = list.reduce((s, c) => s + c.cr, 0);
         el.innerHTML = `
-          <div class="term-head">
-            <div>
-              <h2>Listas para inscribir ahora</h2>
-              <div class="term-head-sub num">${list.length} materias con todos sus prerrequisitos cumplidos · ${cr} créditos</div>
+          <div class="list-shell">
+            <div class="list-top">
+              <div>
+                <h2>Listado de Materias Aprobadas</h2>
+                <p class="num">${list.length} ${list.length === 1 ? "materia aprobada" : "materias aprobadas"} · ${cr} créditos acumulados</p>
+              </div>
+              <button class="btn btn-sm" onclick="switchView('pensum')">Volver al Pensum</button>
             </div>
+            ${list.length === 0
+              ? `<div class="empty"><h3>Aún no hay materias marcadas como Aprobada</h3><p>Ve a «Pensum» y cambia las materias que NGV ya pasó de Pendiente a Aprobada.</p></div>`
+              : `
+                <div class="list-table-head">
+                  <span>#</span><span>Código</span><span>Asignatura</span><span>Ubicación</span><span style="text-align:center;">CR</span><span style="text-align:right;">Estado</span>
+                </div>
+                <div>${list.map((c, i) => renderListRow(c, i)).join("")}</div>
+              `
+            }
           </div>
-          <div class="courses-grid">${list.map(c => renderCourseCard(c, true)).join("")}</div>
+        `;
+        return;
+      }
+
+      if (ui.view === "remainingList") {
+        const allRem = PENSUM.courses.filter(c => getStatus(c.code) !== "approved" && matchSearch(c));
+        const availCnt = allRem.filter(c => isAvailable(c)).length;
+        const progCnt = allRem.filter(c => getStatus(c.code) === "inprogress").length;
+        const lockCnt = allRem.filter(c => getStatus(c.code) === "pending" && !isAvailable(c)).length;
+
+        const filtered = allRem.filter(c => {
+          if (ui.remFilter === "available") return isAvailable(c);
+          if (ui.remFilter === "inprogress") return getStatus(c.code) === "inprogress";
+          if (ui.remFilter === "locked") return getStatus(c.code) === "pending" && !isAvailable(c);
+          return true;
+        });
+        const cr = filtered.reduce((s, c) => s + c.cr, 0);
+
+        el.innerHTML = `
+          <div class="list-shell">
+            <div class="list-top">
+              <div>
+                <h2>Listado de Materias que Faltan</h2>
+                <p class="num">Mostrando ${filtered.length} materias · ${cr} créditos</p>
+              </div>
+              <div class="sub-filters">
+                <button class="sfilter ${ui.remFilter === "all" ? "active" : ""}" onclick="setRemFilter('all')">Todas (${allRem.length})</button>
+                <button class="sfilter ${ui.remFilter === "available" ? "active" : ""}" onclick="setRemFilter('available')">Disponibles ya (${availCnt})</button>
+                <button class="sfilter ${ui.remFilter === "inprogress" ? "active" : ""}" onclick="setRemFilter('inprogress')">Cursando (${progCnt})</button>
+                <button class="sfilter ${ui.remFilter === "locked" ? "active" : ""}" onclick="setRemFilter('locked')">Bloqueadas (${lockCnt})</button>
+              </div>
+            </div>
+            ${filtered.length === 0
+              ? `<div class="empty"><h3>No hay materias en este filtro</h3><p>Prueba seleccionando «Todas» o revisa las materias aprobadas.</p></div>`
+              : `
+                <div class="list-table-head">
+                  <span>#</span><span>Código</span><span>Asignatura</span><span>Cuatrimestre</span><span style="text-align:center;">CR</span><span style="text-align:right;">Estado</span>
+                </div>
+                <div>${filtered.map((c, i) => renderListRow(c, i)).join("")}</div>
+              `
+            }
+          </div>
         `;
         return;
       }
 
       if (ui.view === "projection") {
         const fc = computeForecast();
-        const startOpts = TERM_CALENDAR.map(t => `<option value="${t.id}" ${t.id === state.startTerm ? "selected" : ""}>${t.label}</option>`).join("");
+        const opts = TERM_CALENDAR.map(t => `<option value="${t.id}" ${t.id === state.startTerm ? "selected" : ""}>${t.label}</option>`).join("");
         el.innerHTML = `
           <div class="proj-grid">
             <div class="panel">
-              <h3>Configurar estimado</h3>
-              <p class="lead">Calculado combinando tu ritmo de materias por cuatrimestre con la cadena real de prerrequisitos del pensum.</p>
-              <div class="form-row">
-                <span>Fecha estimada de graduación</span>
-                <strong style="font-size:17px;color:var(--green);">${fc.endLabel}</strong>
+              <h3>Estimado de Graduación</h3>
+              <p class="lead">Combina tu ritmo por cuatrimestre con la cadena real de prerrequisitos del pensum.</p>
+              <div class="prow">
+                <span>Fecha estimada</span>
+                <strong style="font-size:17px;color:var(--emerald-dark);">${fc.endLabel}</strong>
               </div>
-              <div class="form-row">
+              <div class="prow">
                 <span>Tiempo restante</span>
                 <strong class="num">${fc.done ? "Completada" : `${fc.termsLeft} cuatrimestres (${fc.endRange})`}</strong>
               </div>
-              <div class="form-row">
-                <span>Materias por cuatrimestre</span>
-                <span class="stepper">
-                  <button onclick="stepPace(-1)">−</button>
-                  <span class="num">${state.pace} mat.</span>
-                  <button onclick="stepPace(1)">+</button>
+              <div class="prow">
+                <span>Ritmo por cuatrimestre</span>
+                <span class="stepper" style="background:var(--bg);border:1px solid var(--border);">
+                  <button style="background:var(--surface);color:var(--ink);" onclick="stepPace(-1)">−</button>
+                  <span class="num" style="color:var(--ink);">${state.pace} mat.</span>
+                  <button style="background:var(--surface);color:var(--ink);" onclick="stepPace(1)">+</button>
                 </span>
               </div>
-              <div class="form-row">
-                <span>Próximo cuatrimestre a cursar</span>
-                <select onchange="updateStartTerm(this.value)">${startOpts}</select>
+              <div class="prow">
+                <span>Próximo cuatrimestre</span>
+                <select onchange="updateStartTerm(this.value)">${opts}</select>
               </div>
-              <div class="form-row">
-                <span>Contar materias «Cursando» como aprobadas</span>
-                <input type="checkbox" ${state.includeInProgress ? "checked" : ""} onchange="toggleIncludeInProgress(this.checked)" style="width:18px;height:18px;accent-color:var(--green-bright);cursor:pointer;" />
+              <div class="prow">
+                <span>Contar «Cursando» como aprobadas</span>
+                <input type="checkbox" ${state.includeInProgress ? "checked" : ""} onchange="toggleIncludeInProgress(this.checked)" style="width:18px;height:18px;accent-color:var(--emerald-dark);cursor:pointer;" />
               </div>
-              <div class="form-row">
-                <span>Vincular automáticamente Teoría + Lab/Taller</span>
-                <input type="checkbox" ${state.linkCoreq ? "checked" : ""} onchange="toggleLinkCoreq(this.checked)" style="width:18px;height:18px;accent-color:var(--green-bright);cursor:pointer;" />
+              <div class="prow">
+                <span>Vincular Teoría + Lab/Taller automáticamente</span>
+                <input type="checkbox" ${state.linkCoreq ? "checked" : ""} onchange="toggleLinkCoreq(this.checked)" style="width:18px;height:18px;accent-color:var(--emerald-dark);cursor:pointer;" />
               </div>
             </div>
 
             <div class="panel">
-              <h3>Ruta crítica de prerrequisitos</h3>
-              <p class="lead">
-                ${fc.done
-                  ? "¡No quedan materias pendientes!"
-                  : `Secuencia más larga pendiente (${fc.critTerms} cuatrimestres mínimo). Priorizar estas materias evita retrasos en la graduación.`
-                }
-              </p>
+              <h3>Ruta Crítica de Prerrequisitos</h3>
+              <p class="lead">${fc.done ? "¡Todas las materias obligatorias aprobadas!" : `Cadena más larga pendiente (${fc.critTerms} cuatrimestres mínimo). Priorizar estas materias evita retrasos.`}</p>
               <div>
-                ${fc.chain.map((c, idx) => `
-                  <div class="chain-item" onclick="openDetail('${c.code}')">
-                    <span class="chain-idx num">${idx + 1}</span>
+                ${fc.chain.map((c, i) => `
+                  <div class="chain-row" onclick="openDetail('${c.code}')">
+                    <span class="chain-n num">${i + 1}</span>
                     <div style="min-width:0;flex:1;">
-                      <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.displayName}</div>
+                      <div style="font-weight:700;font-size:13.5px;">${c.displayName}</div>
                       <div style="font-size:12px;color:var(--ink-3);"><span class="mono">${c.code}</span> · Cuatrimestre ${c.term} · ${c.cr} cr</div>
                     </div>
                   </div>
@@ -1790,7 +1853,7 @@
       }
     }
 
-    /* Actions */
+    /* State Transitions */
     function applyStatus(code, next) {
       if (next === "pending") delete state.statuses[code];
       else state.statuses[code] = next;
@@ -1805,17 +1868,12 @@
       }
     }
 
-    function toggleApproved(code) {
-      const next = getStatus(code) === "approved" ? "pending" : "approved";
+    function setCourseStatus(code, next) {
       applyStatus(code, next);
       persistState(true);
-      renderAll();
-    }
-
-    function toggleInProgress(code) {
-      const next = getStatus(code) === "inprogress" ? "pending" : "inprogress";
-      applyStatus(code, next);
-      persistState(true);
+      if (ui.detailCode === code) {
+        document.getElementById("detailStateSeg").innerHTML = renderStateSeg(code);
+      }
       renderAll();
     }
 
@@ -1828,15 +1886,16 @@
       });
       persistState(true);
       renderAll();
-      showToast(allDone ? `Cuatrimestre ${termId} desmarcado` : `Cuatrimestre ${termId} aprobado completo`);
+      showToast(allDone ? `Cuatrimestre ${termId} pasado a Pendiente` : `Cuatrimestre ${termId} marcado como Aprobada`);
     }
 
-    function selectTerm(t) { ui.selectedTerm = t; renderTermNav(); renderMain(); }
-    function switchView(v) { ui.view = v; renderTermNav(); renderMain(); }
-    function onSearch(v) { ui.search = v; renderTermNav(); renderMain(); }
+    function selectTerm(t) { ui.selectedTerm = t; renderTermStrip(); renderMain(); }
+    function switchView(v) { ui.view = v; renderTermStrip(); renderMain(); }
+    function setRemFilter(f) { ui.remFilter = f; renderMain(); }
+    function onSearch(v) { ui.search = v; renderTermStrip(); renderMain(); }
     function setRingMode(m) { state.ringMode = m; persistState(false); renderHero(); }
-    function stepPace(delta) {
-      state.pace = Math.max(3, Math.min(11, state.pace + delta));
+    function stepPace(d) {
+      state.pace = Math.max(3, Math.min(11, state.pace + d));
       persistState(true);
       renderHero();
       if (ui.view === "projection") renderMain();
@@ -1844,9 +1903,8 @@
     function updateStartTerm(v) { state.startTerm = v; persistState(true); renderHero(); renderMain(); }
     function toggleIncludeInProgress(v) { state.includeInProgress = v; persistState(true); renderHero(); renderMain(); }
     function toggleLinkCoreq(v) { state.linkCoreq = v; persistState(false); showToast(v ? "Teoría y Lab vinculados" : "Selección individual"); }
-    function dismissOnboarding() { state.onboardingDismissed = true; persistState(false); renderGoalStrip(); }
 
-    /* Detail Sheet */
+    /* Detail Modal */
     function openDetail(code) {
       ui.detailCode = code;
       const c = COURSE_MAP[code];
@@ -1854,8 +1912,8 @@
       document.getElementById("detailCode").textContent = c.code;
       document.getElementById("detailName").textContent = c.displayName;
       document.getElementById("detailMeta").textContent = `${c.elective ? "Electiva" : PENSUM.terms.find(t => t.id === c.term).name} · ${c.cr} créditos · ${c.ht}h teoría · ${c.hp}h práctica`;
+      document.getElementById("detailStateSeg").innerHTML = renderStateSeg(code);
       document.getElementById("detailNote").value = state.notes[code] || "";
-      syncDetailBtns();
 
       document.getElementById("detailReqText").textContent = c.reqText || "Sin prerrequisitos";
       const reqs = [];
@@ -1879,21 +1937,6 @@
       openModal("detailModal");
     }
 
-    function syncDetailBtns() {
-      const st = getStatus(ui.detailCode);
-      document.getElementById("dBtnApproved").className = "btn btn-sm " + (st === "approved" ? "btn-green" : "");
-      document.getElementById("dBtnProgress").className = "btn btn-sm " + (st === "inprogress" ? "btn-dark" : "");
-      document.getElementById("dBtnPending").className = "btn btn-sm " + (st === "pending" ? "btn-dark" : "");
-    }
-
-    function setDetailStatus(st) {
-      if (!ui.detailCode) return;
-      applyStatus(ui.detailCode, st);
-      persistState(true);
-      syncDetailBtns();
-      renderAll();
-    }
-
     function saveNote(val) {
       if (!ui.detailCode) return;
       if (val.trim()) state.notes[ui.detailCode] = val;
@@ -1915,7 +1958,7 @@
 
     function saveCloudUrl() {
       const url = document.getElementById("cloudUrlInput").value.trim();
-      if (!url.startsWith("https://script.google.com/")) { showToast("Ingresa un enlace válido de script.google.com"); return; }
+      if (!url.startsWith("https://script.google.com/")) { showToast("Pega una URL válida de script.google.com"); return; }
       state.cloudUrl = url;
       persistState(false);
       syncToCloud(true);
@@ -1966,14 +2009,13 @@
     }
 
     function resetAll() {
-      if (!confirm("¿Borrar todas las materias marcadas?")) return;
+      if (!confirm("¿Volver todas las materias a Pendiente?")) return;
       state.statuses = {};
       state.notes = {};
-      state.onboardingDismissed = false;
       persistState(true);
       renderAll();
       closeModal("cloudModal");
-      showToast("Marcas reiniciadas");
+      showToast("Todas las materias volvieron a Pendiente");
     }
 
     function download(blob, name) {
@@ -1992,7 +2034,6 @@
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", state.theme === "dark" ? "#0a0b0e" : "#fbfbfa");
       document.getElementById("themeIcon").innerHTML = state.theme === "dark"
         ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
         : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
