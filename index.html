@@ -86,7 +86,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       margin: 0;
       font-family: var(--font);
@@ -95,8 +99,11 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.45;
       min-height: 100vh;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { touch-action: manipulation; }
     .num { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--mono); }
 
@@ -108,6 +115,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
     }
     .topbar-inner {
       max-width: 1180px;
@@ -956,24 +964,302 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 920px) {
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    /* Mobile Bottom Tab Bar (hidden on desktop) */
+    .mobile-dock {
+      display: none;
+    }
+
+    .list-row-top-mobile,
+    .list-meta-left,
+    .list-meta-right {
+      display: contents;
+    }
+    .list-row .list-num { grid-column: 1; grid-row: 1; }
+    .list-row .list-code-cell { grid-column: 2; grid-row: 1; }
+    .list-row .list-name-wrap { grid-column: 3; grid-row: 1; }
+    .list-row .list-term { grid-column: 4; grid-row: 1; }
+    .list-row .list-cr { grid-column: 5; grid-row: 1; }
+    .list-row .list-row-state-wrap { grid-column: 6; grid-row: 1; }
+
+    @media (max-width: 960px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .cards-grid { grid-template-columns: 1fr; }
       .proj-grid { grid-template-columns: 1fr; }
       .list-table-head { display: none; }
       .list-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
         padding: 14px 16px;
       }
-      .list-cr { text-align: left; }
+      .list-row-top-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .list-meta-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .list-meta-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .list-cr { text-align: right; }
     }
-    @media (max-width: 580px) {
-      .wrap { padding: 16px 14px 80px; }
-      .hero { padding: 20px 18px 18px; border-radius: 18px; }
-      .search-wrap { width: 100%; }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand { gap: 9px; }
+      .brand-badge { width: 32px; height: 32px; font-size: 11.5px; border-radius: 9px; }
+      .brand-title { font-size: 14px; }
+      .brand-sub { font-size: 11px; }
+      .tbtn { height: 34px; padding: 0 11px; font-size: 12px; }
+      .tbtn-icon { width: 34px; padding: 0; }
       .hide-sm { display: none; }
-      .state-seg button { padding: 5px 8px; font-size: 11.5px; }
+
+      .wrap {
+        padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Hero mobile ergonomics */
+      .hero {
+        padding: 18px 16px 16px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+      }
+      .hero-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .hero-main {
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .hero-pct { font-size: 40px; }
+      .hero-desc { font-size: 13.5px; }
+      .hero-right {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .goal-pill { font-size: 11.5px; padding: 5px 10px; }
+      .hero-seg button { padding: 5px 10px; font-size: 11.5px; }
+
+      .rail { height: 9px; margin-bottom: 16px; }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+        padding-top: 14px;
+      }
+      .hstat-lbl { font-size: 11.5px; }
+      .hstat-val { font-size: 20px; }
+      .hstat-sub { font-size: 11.5px; gap: 6px; }
+      .stepper button { width: 26px; height: 26px; font-size: 14px; }
+      .stepper span { font-size: 11.5px; padding: 0 5px; }
+
+      /* Hide top desktop view tabs; use native bottom dock on mobile */
+      .nav-bar { margin-bottom: 12px; }
+      .view-tabs { display: none; }
+      .search-wrap { width: 100%; }
+      .search-wrap input {
+        height: 44px;
+        font-size: 16px; /* Prevents iOS Safari auto-zoom */
+        border-radius: 13px;
+      }
+
+      /* Smooth touch cuatrimestre strip */
+      .term-strip {
+        padding: 2px 0 12px;
+        gap: 6px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      .tchip {
+        min-height: 38px;
+        padding: 8px 13px;
+        font-size: 13px;
+        scroll-snap-align: start;
+      }
+
+      /* Term header full-width action */
+      .term-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .term-header h2 { font-size: 18px; }
+      .term-header .btn {
+        width: 100%;
+        height: 40px;
+        font-size: 13px;
+      }
+
+      /* Cards & Full-width thumb-friendly 3-state switch */
+      .cards-grid { gap: 10px; }
+      .ccard {
+        padding: 14px 14px;
+        border-radius: 15px;
+        gap: 10px;
+      }
+      .ccard-title { font-size: 15px; }
+      .ccard-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .req-hint {
+        white-space: normal;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .state-seg {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        padding: 3px;
+        border-radius: 11px;
+      }
+      .state-seg button {
+        min-height: 36px;
+        padding: 6px 4px;
+        font-size: 12.5px;
+        text-align: center;
+      }
+
+      /* Listados (Aprobadas / Faltan) mobile polish */
+      .list-shell { border-radius: 16px; }
+      .list-top {
+        padding: 14px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .list-top h2 { font-size: 16px; }
+      .sub-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sub-filters::-webkit-scrollbar { display: none; }
+      .sfilter {
+        flex-shrink: 0;
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+      .list-name { font-size: 14.5px; }
+      .list-row-state-wrap { width: 100%; }
+
+      /* Projection panel mobile */
+      .panel { padding: 16px; border-radius: 16px; }
+      .prow {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .prow select { font-size: 15px; height: 38px; }
+
+      /* Native iOS/Android Bottom Sheet Modals */
+      .backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .sheet {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        max-height: 86vh;
+      }
+      .input, .textarea { font-size: 16px; }
+
+      /* Toast above mobile bottom dock */
+      .toast {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+
+      /* Fixed Native Mobile Bottom Tab Bar */
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      }
+      [data-theme="dark"] .mobile-dock {
+        background: #0f172a;
+        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
+      }
+      .dock-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink-3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 2px;
+        border-radius: 10px;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        min-height: 50px;
+      }
+      .dock-btn.active {
+        color: var(--emerald-dark);
+        font-weight: 700;
+      }
+      [data-theme="dark"] .dock-btn.active {
+        color: #34d399;
+      }
+      .dock-badge {
+        position: absolute;
+        top: 3px;
+        right: calc(50% - 22px);
+        min-width: 18px;
+        height: 16px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--slate-pill);
+        color: var(--slate-pill-ink);
+        font-size: 9.5px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .dock-btn.active .dock-badge {
+        background: var(--emerald-dark);
+        color: #ffffff;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-pct { font-size: 34px; }
+      .hstat-val { font-size: 18px; }
+      .state-seg button { font-size: 11.5px; }
+      .tbtn-share-txt { display: none; }
     }
   </style>
 </head>
@@ -990,7 +1276,7 @@
       <div class="topbar-actions">
         <button class="tbtn tbtn-emerald" onclick="copyShareLink()" title="Copia un enlace con todas las materias marcadas">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>Compartir avance</span>
+          <span class="tbtn-share-txt">Compartir</span>
         </button>
         <button class="tbtn" onclick="openCloudModal()" title="Conectar Google Drive o respaldar">
           <span id="syncDot" class="sync-dot"></span>
@@ -1162,6 +1448,28 @@
       </div>
     </div>
   </div>
+
+  <!-- Mobile Native Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Navegación móvil">
+    <button class="dock-btn active" data-view="pensum" onclick="switchView('pensum')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Pensum</span>
+    </button>
+    <button class="dock-btn" data-view="approvedList" onclick="switchView('approvedList')">
+      <span id="dockApprCnt" class="dock-badge num">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>Aprobadas</span>
+    </button>
+    <button class="dock-btn" data-view="remainingList" onclick="switchView('remainingList')">
+      <span id="dockRemCnt" class="dock-badge num">104</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Faltan</span>
+    </button>
+    <button class="dock-btn" data-view="projection" onclick="switchView('projection')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Proyección</span>
+    </button>
+  </nav>
 
   <div id="toast" class="toast"></div>
 
@@ -1550,6 +1858,10 @@
       const elecAppr = PENSUM.electives.filter(c => getStatus(c.code) === "approved").length;
       document.getElementById("tabApprCnt").textContent = appr + elecAppr;
       document.getElementById("tabRemCnt").textContent = totalC - appr;
+      const dAppr = document.getElementById("dockApprCnt");
+      const dRem = document.getElementById("dockRemCnt");
+      if (dAppr) dAppr.textContent = appr + elecAppr;
+      if (dRem) dRem.textContent = totalC - appr;
     }
 
     function renderTermStrip() {
@@ -1672,15 +1984,21 @@
 
       return `
         <div class="list-row">
-          <span class="list-num num">${index + 1}</span>
-          <div><span class="code-tag">${c.code}</span></div>
+          <div class="list-row-top-mobile">
+            <div class="list-meta-left">
+              <span class="list-num num">#${index + 1}</span>
+              <div class="list-code-cell"><span class="code-tag">${c.code}</span></div>
+            </div>
+            <div class="list-meta-right">
+              <span class="list-term">${termLabel}</span>
+              <span class="list-cr num">${c.cr} cr</span>
+            </div>
+          </div>
           <div class="list-name-wrap">
             <div class="list-name" onclick="openDetail('${c.code}')">${c.displayName}</div>
             <div class="list-sub ${subReady ? "ready" : ""}">${subText}</div>
           </div>
-          <span class="list-term">${termLabel}</span>
-          <span class="list-cr num">${c.cr} cr</span>
-          <div style="display:flex;justify-content:flex-end;">
+          <div class="list-row-state-wrap" style="display:flex;justify-content:flex-end;">
             ${renderStateSeg(c.code)}
           </div>
         </div>
@@ -1689,7 +2007,7 @@
 
     function renderMain() {
       const el = document.getElementById("mainContent");
-      document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("active", b.dataset.view === ui.view));
+      document.querySelectorAll(".vtab, .dock-btn").forEach(b => b.classList.toggle("active", b.dataset.view === ui.view));
       const q = ui.search.trim().toLowerCase();
       const matchSearch = c => !q || `${c.code} ${c.name} ${c.displayName}`.toLowerCase().includes(q);
 
